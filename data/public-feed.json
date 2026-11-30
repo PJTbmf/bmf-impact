@@ -1,14 +1,14 @@
 {
   "schema": 2,
   "draft": true,
-  "draft_note": "These are real figures: Beacon on 27 November 2026 and Pencil Spaces to 27 November 2026. They are not signed off yet.",
+  "draft_note": "These are real figures: Beacon on 27 November 2026 and Pencil Spaces to 30 November 2026. They are not signed off yet.",
   "as_of": "2026-11-27",
-  "pvs_as_of": "2026-11-27",
+  "pvs_as_of": "2026-11-30",
   "school_year_label": "2026/27",
   "headline": {
     "children_supported_now": 199,
     "education_children_now": 65,
-    "pvs_minutes_school_year": 7369,
+    "pvs_minutes_school_year": 7583,
     "ff_siblings_now": 132,
     "children_supported_ever": 228
   },
@@ -117,7 +117,7 @@
     ]
   },
   "pvs": {
-    "lessons_school_year": 137,
+    "lessons_school_year": 142,
     "wellbeing_min_share": 0.3333,
     "minutes_by_month": [
       {
@@ -130,10 +130,10 @@
       },
       {
         "label": "Nov 2026",
-        "value": 2497
+        "value": 2711
       }
     ],
-    "minutes_since_records_began": 17105,
+    "minutes_since_records_began": 17319,
     "records_began": "2026-02"
   },
   "freddies_friends": {

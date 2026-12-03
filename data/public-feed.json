@@ -1,22 +1,18 @@
 {
   "schema": 2,
   "draft": true,
-  "draft_note": "These are real figures: Beacon on 30 November 2026 and Pencil Spaces to 30 November 2026. They are not signed off yet.",
-  "as_of": "2026-11-30",
+  "draft_note": "These are real figures: Beacon on 3 December 2026 and Pencil Spaces to 30 November 2026. They are not signed off yet.",
+  "as_of": "2026-12-03",
   "pvs_as_of": "2026-11-30",
   "school_year_label": "2026/27",
   "headline": {
-    "children_supported_now": 199,
-    "education_children_now": 65,
+    "children_supported_now": 202,
+    "education_children_now": 66,
     "pvs_minutes_school_year": 7583,
-    "ff_siblings_now": 132,
-    "children_supported_ever": 228
+    "ff_siblings_now": 134,
+    "children_supported_ever": 231
   },
   "registrations_by_month": [
-    {
-      "label": "Dec 2025",
-      "value": 5
-    },
     {
       "label": "Jan 2026",
       "value": 11
@@ -60,16 +56,16 @@
     {
       "label": "Nov 2026",
       "value": 43
+    },
+    {
+      "label": "Dec 2026",
+      "value": null
     }
   ],
   "education": {
     "children_past_12_months": 88,
-    "journeys_started_past_12_months": 83,
+    "journeys_started_past_12_months": 84,
     "children_by_month": [
-      {
-        "label": "Dec 2025",
-        "value": 12
-      },
       {
         "label": "Jan 2026",
         "value": 15
@@ -113,6 +109,10 @@
       {
         "label": "Nov 2026",
         "value": 65
+      },
+      {
+        "label": "Dec 2026",
+        "value": 66
       }
     ]
   },
@@ -139,10 +139,6 @@
   "freddies_friends": {
     "gifts_past_12_months": 80,
     "gifts_by_month": [
-      {
-        "label": "Dec 2025",
-        "value": null
-      },
       {
         "label": "Jan 2026",
         "value": null
@@ -186,6 +182,10 @@
       {
         "label": "Nov 2026",
         "value": 23
+      },
+      {
+        "label": "Dec 2026",
+        "value": null
       }
     ]
   },

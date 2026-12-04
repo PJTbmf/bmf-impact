@@ -242,6 +242,7 @@
         "name": "Young Lives vs Cancer",
         "kind": "refers",
         "value": null,
+        "logo": "assets/partner-young-lives-vs-cancer.png",
         "url": "https://www.younglivesvscancer.org.uk/"
       },
       {
@@ -254,7 +255,8 @@
         "name": "Anthony Nolan",
         "kind": "with",
         "value": null,
-        "note": "Through our Fab People Project we run workshops in schools and colleges, then return to take swabs so young people can join the stem cell register.",
+        "note": "Through our Fab People Project we run workshops in schools and colleges, then return to take swabs so young people can join the stem cell register. One young person has already gone on to donate stem cells.",
+        "logo": "assets/partner-anthony-nolan.svg",
         "url": "https://www.anthonynolan.org/"
       }
     ],

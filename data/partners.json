@@ -3,7 +3,8 @@
     "name": "Young Lives vs Cancer",
     "kind": "refers",
     "url": "https://www.younglivesvscancer.org.uk/",
-    "approved": true
+    "approved": true,
+    "logo": "assets/partner-young-lives-vs-cancer.png"
   },
   {
     "name": "Teenage Cancer Trust",
@@ -14,8 +15,9 @@
   {
     "name": "Anthony Nolan",
     "kind": "with",
-    "note": "Through our Fab People Project we run workshops in schools and colleges, then return to take swabs so young people can join the stem cell register.",
+    "note": "Through our Fab People Project we run workshops in schools and colleges, then return to take swabs so young people can join the stem cell register. One young person has already gone on to donate stem cells.",
     "url": "https://www.anthonynolan.org/",
-    "approved": true
+    "approved": true,
+    "logo": "assets/partner-anthony-nolan.svg"
   }
 ]

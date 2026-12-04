@@ -263,3 +263,5 @@ a { color: inherit; text-underline-offset: .18em; }
 .partner .mark__logo { height: 2.5rem; max-width: 14rem; }
 .partner .mark--tall .mark__logo { height: 3.7rem; }
 .poster__note { margin: .7rem 0 0; font-size: var(--t-small); color: var(--ink-soft); }
+.year__list--row { grid-template-columns: repeat(auto-fit, minmax(12rem, 16rem)); gap: 1.4rem 2.5rem; margin-top: .4rem; }
+.partners__counted { max-width: 64ch; margin-top: 1rem; }

@@ -189,11 +189,37 @@
     </div>
   </section>
 
+  <section class="service" id="make-more-fab" data-needs="make_more_fab">
+    <div class="wrap">
+      <h2>Make More FAB</h2>
+      <p class="band__lead">Make More FAB is our creative box: art materials and activity cards so children and young people can make something of their own, in hospital or at home. We take the boxes onto the wards and run making workshops in the day clinic and for children staying in hospital.<span data-needs="make_more_fab.launched"> We launched in <span data-figure="make_more_fab.launched">&nbsp;</span>.</span></p>
+      <dl class="year__list year__list--row">
+        <div data-needs="make_more_fab.boxes"><dt data-figure="make_more_fab.boxes">&nbsp;</dt><dd>creative boxes given to children in hospital</dd></div>
+        <div data-needs="make_more_fab.places"><dt data-figure="make_more_fab.places">&nbsp;</dt><dd data-count="make_more_fab.places" data-one="hospital visited">hospitals and venues visited</dd></div>
+        <div data-needs="make_more_fab.workshops"><dt data-figure="make_more_fab.workshops">&nbsp;</dt><dd data-count="make_more_fab.workshops" data-one="workshop delivered">workshops delivered</dd></div>
+      </dl>
+      <p class="poster__note">Boxes are handed to children on the day, without taking names. So they are counted here, and not among the children we have supported.</p>
+    </div>
+  </section>
+
+  <section class="service" id="fox-in-the-spot" data-needs="fox_in_the_spot">
+    <div class="wrap">
+      <h2>Fox in the Spot</h2>
+      <p class="band__lead">When cancer keeps a child away from school, a Fab Fox keeps their spot in the classroom and a small fox goes with them through treatment. It keeps friends close, and makes coming back to school easier.</p>
+      <dl class="year__list year__list--row">
+        <div data-needs="fox_in_the_spot.children"><dt data-figure="fox_in_the_spot.children">&nbsp;</dt><dd>children are part of Fox in the Spot</dd></div>
+        <div data-needs="fox_in_the_spot.foxes_sent"><dt data-figure="fox_in_the_spot.foxes_sent">&nbsp;</dt><dd>foxes sent to children and their schools</dd></div>
+      </dl>
+      <p class="poster__note" data-needs="fox_in_the_spot.note" data-figure="fox_in_the_spot.note">&nbsp;</p>
+    </div>
+  </section>
+
   <section class="service" id="partners" data-needs="referrals">
     <div class="wrap">
       <h2>Together with our partners</h2>
       <p class="band__lead">Many families find us through the charities and hospital teams who already know them. Every referral is a child reached sooner, and we are proud of what we do together.</p>
       <div class="partners" data-partners data-needs="referrals.partners"></div>
+      <p class="poster__note partners__counted" data-needs="referrals.partner_counts">A number shows the children whose record names the charity that referred them. Many earlier referrals reached us by email and are not counted, so the true figures are higher.</p>
       <div class="plot partners__routes" data-needs="referrals.routes">
         <h3>How children and young people reach us</h3>
         <div data-rows="referrals.routes" data-unit="children and young people"></div>
@@ -206,12 +232,12 @@
     <div class="wrap where__grid">
       <div>
         <h2>Where the children we support live</h2>
-        <p>We support families right across the UK. To protect children's privacy we round these figures to the nearest 5, and we never show a number smaller than 5. A rainbow on the map marks each region where we have supported a child.</p>
+        <p>We support families right across the UK. To protect children's privacy we round these figures to the nearest 5 and list only regions with 5 or more. A rainbow on the map marks every region where we have supported a child.</p>
       </div>
       <div class="plot where__poster">
         <h3 class="vh">Children and young people we have supported, by UK region</h3>
         <div class="ukmap" data-map></div>
-        <div data-rows="regions" data-unit="children and young people"></div>
+        <div data-rows="regions" data-unit="children and young people" data-hide-small></div>
         <p class="where__credit" data-map-credit hidden></p>
       </div>
     </div>
@@ -237,6 +263,8 @@
         <div><dt>Year by year</dt><dd>Each calendar year runs from 1 January to 31 December and is kept on its own. When a new year starts, the finished year stays as it was.</dd></div>
         <div data-needs="secondary.providers"><dt>Secondary learning</dt><dd>Young people whose places or lessons we funded with our partners, counted from our tutor invoices. Where a partner runs an open online school that can be joined live or watched back, we count places, not attendance.</dd></div>
         <div><dt>Freddie's Friends</dt><dd>Brothers and sisters of a child with cancer who are part of Freddie's Friends today.</dd></div>
+        <div data-needs="make_more_fab"><dt>Make More FAB</dt><dd>Creative boxes given out at our hospital days, the places we have visited and the workshops we ran there. We do not take these children's names, so they are not counted among the children we have supported.</dd></div>
+        <div data-needs="fox_in_the_spot"><dt>Fox in the Spot</dt><dd>Children with a Fox in the Spot journey on our records, past or present.</dd></div>
         <div><dt>Privacy</dt><dd>These are totals only. Nothing here can identify a child or a family. Any count under 5 is hidden.</dd></div>
         <div><dt>How often it updates</dt><dd>From BeMoreFab's own records. Last updated <span data-date>today</span>.</dd></div>
       </dl>
@@ -262,6 +290,6 @@
   <p>BeMoreFab Children's Cancer Charity. Numbers last updated <span data-date>today</span>.</p>
 </footer>
 
-<script src="app.js?v=8" defer></script>
+<script src="app.js?v=9" defer></script>
 </body>
 </html>

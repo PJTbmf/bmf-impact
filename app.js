@@ -66,6 +66,7 @@
     host.textContent = '';
     var shown = [], small = [];
     items.forEach(function (it) { (hidden(it.value, true) ? small : shown).push(it); });
+    if (host.hasAttribute('data-hide-small')) small = []; // lines under 5 are left out here (the map still marks the region)
     shown.sort(function (a, b) { return b.value - a.value; });
     var max = shown.reduce(function (m, it) { return Math.max(m, it.value); }, 0) || 1;
 
@@ -366,6 +367,7 @@
     ['children_registered', 'children and young people registered'],
     ['education_children', 'children supported with their learning'],
     ['gifts_sent', 'gifts and items sent'],
+    ['mmf_boxes', 'Make More FAB boxes given out'],
     ['pvs_minutes', 'of Primary Virtual School teaching', true]
   ];
 
@@ -562,6 +564,10 @@
       if (v === undefined || v === null || (Array.isArray(v) && !v.length)) node.hidden = true;
     });
     fillFigures(feed);
+    // wording for exactly one: "1 hospital visited", not "1 hospitals visited"
+    all('[data-one]').forEach(function (node) {
+      if (pick(feed, node.getAttribute('data-count') || '') === 1) node.textContent = node.getAttribute('data-one');
+    });
     setUpRows(feed);
     setUpColumns(feed);
     setUpYears(feed);

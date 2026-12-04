@@ -19,7 +19,8 @@
     "education_children": 91,
     "gifts_sent": 134,
     "pvs_minutes": 17079,
-    "pvs_lessons": 338
+    "pvs_lessons": 338,
+    "mmf_boxes": 43
   },
   "years": [
     {
@@ -29,7 +30,8 @@
       "education_children": 88,
       "gifts_sent": 83,
       "pvs_minutes": 17079,
-      "pvs_lessons": 338
+      "pvs_lessons": 338,
+      "mmf_boxes": 43
     }
   ],
   "registrations_by_month": [
@@ -291,7 +293,7 @@
       {
         "name": "Young Lives vs Cancer",
         "kind": "refers",
-        "value": null,
+        "value": 10,
         "logo": "assets/partner-young-lives-vs-cancer.png",
         "url": "https://www.younglivesvscancer.org.uk/"
       },
@@ -320,6 +322,18 @@
         "label": "Professional referral",
         "value": 30
       }
-    ]
+    ],
+    "partner_counts": true
+  },
+  "make_more_fab": {
+    "boxes": 43,
+    "places": 1,
+    "event_days": 1,
+    "workshops": 2,
+    "launched": "November 2026"
+  },
+  "fox_in_the_spot": {
+    "children": 6,
+    "note": "Our first foxes are on their way to children and their schools."
   }
 }

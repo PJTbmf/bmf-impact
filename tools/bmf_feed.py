@@ -15,6 +15,8 @@ Rules
   - UK regions are rounded to the nearest 5; a region with no children is not listed, and the Channel Islands and Isle of Man
     are left out unless the count is 5 or more. Partners are only named if a person has approved them by hand.
   - A finished calendar year is carried forward from the live file, so it is never lost.
+  - Make More FAB and Fox in the Spot come from the feed. The few facts Beacon does not hold yet (for example the number of
+    workshops on a hospital day) are kept by hand in data/services.json and only used when marked approved.
 """
 import argparse, csv, datetime as dt, io, json, re, sys
 
@@ -158,6 +160,8 @@ ROUTE_PREFIX = "Referrals, by route: "                 # Power BI v11 onwards
 PARTNER_PREFIX = "Referrals, from partner: "           # Power BI v11 onwards
 FUND_RAISED = "Fundraising: raised online"             # Power BI v11 onwards
 FUND_GIFTS = "Fundraising: online donations"
+MMF = "Make More FAB: "                                # Power BI v10 (Dec 2026) onwards: boxes from the Log of items sent, days from Events
+FOX = "Fox in the Spot: "
 LONG_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
                "September", "October", "November", "December"]
 FIRST_YEAR = 2026   # Beacon holds full records from 2026; earlier years are only partly there, so they are not shown as a year
@@ -305,7 +309,56 @@ def referrals_block(path, vals):
     routes.sort(key=lambda r: -(r["value"] or 0))
     if not partners and not routes:
         return None
-    return {"partners": partners, "routes": routes}
+    out = {"partners": partners, "routes": routes}
+    if any(p["value"] for p in partners):
+        out["partner_counts"] = True   # the page then explains what the counts cover
+    return out
+
+
+def services_extra(path):
+    """Hand-kept facts for services (data/services.json, beside this script's repo). Only approved blocks are used."""
+    if not path:
+        import os
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "services.json")
+    src = load_json(path, {})
+    return src if isinstance(src, dict) else {}
+
+
+def make_more_fab_block(vals, extra):
+    """Boxes given out and places reached (Log of items sent) and event days (Events). Boxes go to children whose names
+    we do not take, so this is kept apart from the children we have supported."""
+    boxes = vals.get((MMF + "boxes given out", "All time"))
+    if not boxes or boxes <= 0:
+        return None
+    b = {"boxes": small(boxes)}
+    for key, line in (("places", "hospitals and venues reached"), ("event_days", "event days held")):
+        v = vals.get((MMF + line, "All time"))
+        if v and v > 0:
+            b[key] = v            # a count of places or days, not of people, so a small number is fine
+    hand = extra.get("make_more_fab") if isinstance(extra.get("make_more_fab"), dict) else {}
+    if hand.get("approved") is True:
+        w = vals.get((MMF + "workshops delivered", "All time"), hand.get("workshops"))
+        if isinstance(w, int) and w > 0:
+            b["workshops"] = max(w, b.get("event_days", 0))
+        if str(hand.get("launched") or "").strip():
+            b["launched"] = clean_text(hand.get("launched"), "launch month", 30)
+    return b
+
+
+def fox_in_the_spot_block(vals, extra):
+    kids = vals.get((FOX + "children supported", "All time"))
+    foxes = vals.get((FOX + "foxes sent", "All time"))
+    if not (kids and kids > 0) and not (foxes and foxes > 0):
+        return None
+    b = {}
+    if kids and kids > 0:
+        b["children"] = small(kids)
+    if foxes and foxes > 0:
+        b["foxes_sent"] = small(foxes)
+    hand = extra.get("fox_in_the_spot") if isinstance(extra.get("fox_in_the_spot"), dict) else {}
+    if hand.get("approved") is True and str(hand.get("note") or "").strip() and not b.get("foxes_sent"):
+        b["note"] = clean_text(hand.get("note"), "Fox in the Spot note", 160)   # only until the feed has foxes to count
+    return b
 
 
 def cmd_public(a):
@@ -357,13 +410,15 @@ def cmd_public(a):
         if len(b) == 1:
             return None
         b.update(pvs["years"].get(y, {}))
+        if vals.get((MMF + "boxes given out", p), 0) > 0:
+            b["mmf_boxes"] = small(vals[(MMF + "boxes given out", p)])
         return b
 
     years = {}
     for old in (load_json(a.previous, {}) or {}).get("years", []) if a.previous else []:
         if isinstance(old, dict) and isinstance(old.get("year"), int) and FIRST_YEAR <= old["year"] < today.year:
             years[old["year"]] = {k: old[k] for k in ("year", "children_supported", "children_registered", "education_children",
-                                                       "gifts_sent", "pvs_minutes", "pvs_lessons") if k in old}
+                                                       "gifts_sent", "pvs_minutes", "pvs_lessons", "mmf_boxes") if k in old}
     for y in (today.year - 1, today.year):
         if y < FIRST_YEAR:
             continue
@@ -429,6 +484,15 @@ def cmd_public(a):
     ref = referrals_block(a.partners, vals)
     if ref:
         feed["referrals"] = ref
+    extra = services_extra(a.services)
+    mmf = make_more_fab_block(vals, extra)
+    if mmf:
+        feed["make_more_fab"] = mmf
+        if mmf.get("boxes"):
+            feed["all_time"]["mmf_boxes"] = mmf["boxes"]
+    fox = fox_in_the_spot_block(vals, extra)
+    if fox:
+        feed["fox_in_the_spot"] = fox
     if (FUND_RAISED, "All time") in vals:
         cy = "Calendar year %d" % today.year
         feed["fundraising"] = {"year": today.year, "raised_all_time": vals[(FUND_RAISED, "All time")],
@@ -436,7 +500,7 @@ def cmd_public(a):
     json.dump(feed, open(a.out, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
     open(a.out, "a", encoding="utf-8").write("\n")
     print(json.dumps({"as_of": beacon_as_of, "pvs_as_of": pvs_as_of, "pvs_basis": pvs["basis"], "headline": feed["headline"],
-                      "years": [y["year"] for y in feed["years"]], "sections": [k for k in ("secondary", "regions", "referrals", "fundraising") if k in feed]}))
+                      "years": [y["year"] for y in feed["years"]], "sections": [k for k in ("secondary", "regions", "referrals", "make_more_fab", "fox_in_the_spot", "fundraising") if k in feed]}))
 
 
 def load_stories(path):
@@ -536,6 +600,7 @@ def main():
     u.add_argument("--secondary", help="hand-kept secondary provision counts (data/secondary.json)")
     u.add_argument("--partners", help="hand-kept list of partners to celebrate (data/partners.json)")
     u.add_argument("--previous", help="the public file that is live now, so finished years are never lost")
+    u.add_argument("--services", help="hand-kept facts for services (default: data/services.json in this repo)")
     u.add_argument("--out", required=True)
     t = sub.add_parser("partner")
     t.add_argument("--fabbie", required=True)

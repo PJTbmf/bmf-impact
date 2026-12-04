@@ -223,7 +223,9 @@ a { color: inherit; text-underline-offset: .18em; }
 .mark--badge { gap: .7rem; }
 .mark--badge .mark__logo { height: 3rem; border-radius: 6px; }
 .credit { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .55rem; font-size: var(--t-small); }
-.providers, .partners { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--gap); margin-top: .5rem; }
+.providers, .partners__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--gap); margin-top: .5rem; }
+.partners__title { font-style: italic; font-weight: 700; margin: 1.4rem 0 .2rem; }
+.partner__note { line-height: 1.4; }
 .provider { padding: 1.15rem 1.35rem 1.3rem; }
 .provider__name { font-size: 1.35rem; line-height: 1.2; min-height: 2.75rem; display: flex; align-items: center; margin-bottom: .35rem; }
 .provider__what { font-style: italic; line-height: 1.4; }

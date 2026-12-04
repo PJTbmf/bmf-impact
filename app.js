@@ -463,13 +463,22 @@
     var list = pick(feed, 'referrals.partners');
     if (!host || !Array.isArray(list)) return;
     host.textContent = '';
-    list.forEach(function (p) {
-      var url = safeLink(p.url);
-      var card = el(url ? 'a' : 'div', 'plaque partner');
-      if (url) { card.href = url; card.target = '_top'; card.rel = 'noopener'; }
-      card.appendChild(partnerMark(p.name, p.logo));
-      if (isNumber(p.value) && p.value >= SMALL) card.appendChild(el('span', 'partner__n', nf.format(p.value) + ' children and young people referred'));
-      host.appendChild(card);
+    // two kinds of partner: charities who refer families to us, and those we run a project with
+    [['refers', 'Charities who refer families to us'], ['with', 'Working in partnership']].forEach(function (grp) {
+      var items = list.filter(function (p) { return (p.kind === 'with' ? 'with' : 'refers') === grp[0]; });
+      if (!items.length) return;
+      host.appendChild(el('h3', 'partners__title', grp[1]));
+      var grid = el('div', 'partners__grid');
+      items.forEach(function (p) {
+        var url = safeLink(p.url);
+        var card = el(url ? 'a' : 'div', 'plaque partner');
+        if (url) { card.href = url; card.target = '_top'; card.rel = 'noopener'; }
+        card.appendChild(partnerMark(p.name, p.logo));
+        if (typeof p.note === 'string' && p.note) card.appendChild(el('span', 'partner__note', p.note));
+        if (isNumber(p.value) && p.value >= SMALL) card.appendChild(el('span', 'partner__n', nf.format(p.value) + ' children and young people referred'));
+        grid.appendChild(card);
+      });
+      host.appendChild(grid);
     });
   }
 
@@ -492,9 +501,8 @@
           land.appendChild(svg('path', { d: rg.d, 'class': 'ukmap__region' + (on ? ' is-on' : '') }));
           if (!on) return;
           var g = svg('g', { transform: 'translate(' + rg.x + ',' + rg.y + ')' });
-          [[15, 'a'], [10, 'b'], [5, 'c']].forEach(function (a) {
-            g.appendChild(svg('path', { 'class': 'ukmap__arc ukmap__arc--' + a[1], d: 'M' + (-a[0]) + ',2 A' + a[0] + ',' + a[0] + ' 0 0 1 ' + a[0] + ',2' }));
-          });
+          // the real #bemorefab rainbow, cut from our own logo (never redrawn)
+          g.appendChild(svg('image', { href: BASE + 'assets/rainbow.png', x: -17, y: -15, width: 34, height: 18.4, 'class': 'ukmap__rainbow' }));
           if (isNumber(v) && v >= SMALL) {
             var t = svg('text', { 'class': 'ukmap__n', x: 0, y: 22, 'text-anchor': 'middle' });
             t.textContent = nf.format(v);

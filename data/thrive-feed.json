@@ -1,28 +1,32 @@
 {
   "schema": 1,
   "draft": true,
-  "draft_note": "Draft for BeMoreFab to review. Figures entered by hand from Beacon on 28 November 2026. Not yet shared with Thrive.",
+  "draft_note": "These are real figures from BeMoreFab's records on 4 December 2026. They are not signed off yet.",
   "partner": "Thrive",
-  "as_of": "2026-11-28",
+  "as_of": "2026-12-04",
   "pledge": {
     "value": 5000,
     "gifts_goal": 100
   },
   "totals": {
-    "gifts_sent": 6,
-    "value_sent": 268,
-    "children_reached": 6,
-    "gifts_waiting": 0
+    "gifts_sent": 9,
+    "value_sent": 403,
+    "children_reached": 9,
+    "gifts_waiting": null
   },
   "by_month": [
     {
       "label": "Nov 2026",
       "value": 6
+    },
+    {
+      "label": "Dec 2026",
+      "value": null
     }
   ],
   "regions": null,
   "programme": {
-    "siblings_in_freddies_friends": 132,
+    "siblings_in_freddies_friends": 134,
     "launched": "2025-03"
   },
   "stories": []

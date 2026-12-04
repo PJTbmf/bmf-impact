@@ -50,6 +50,33 @@
 
   <p class="load-error wrap" id="load-error" hidden>We can't show the latest numbers right now. Please try again in a little while.</p>
 
+  <section class="meadow grain world" aria-label="Explore Fab Fox World">
+    <div class="wrap">
+      <div class="poster world__frame">
+        <div class="world__pic">
+          <img class="world__map" src="art/world.webp" srcset="art/world-900.webp 900w, art/world.webp 1800w" sizes="(max-width: 80rem) 94vw, 72rem" width="1800" height="1125" alt="A picture map of Fab Fox World. One winding path joins the foxes' dens, the shops, Hollow Oak Primary, the library, the Studio, the hospital and the park.">
+          <a class="world__area" style="left:79.7%;top:28.8%;width:15%;height:29.3%" href="#education"><span class="vh">Hollow Oak Primary: see Education</span></a>
+          <a class="world__area" style="left:85%;top:58.6%;width:11%;height:16%" href="#secondary" data-needs="secondary.providers"><span class="vh">The library: see Secondary learning</span></a>
+          <a class="world__area" style="left:28%;top:52%;width:19%;height:19%" href="#freddies-friends"><span class="vh">Fab's den: see Freddie's Friends</span></a>
+          <a class="world__area" style="left:68.3%;top:22.9%;width:7.7%;height:18.7%" href="#years"><span class="vh">The post office: see the gifts and items we have sent</span></a>
+          <a class="world__area" style="left:53%;top:27.2%;width:15.3%;height:17%" href="#partners" data-needs="referrals"><span class="vh">The shops: see our partners</span></a>
+          <a class="world__area" style="left:2.7%;top:80.5%;width:20.7%;height:18%" href="#what-changes"><span class="vh">The park: see what changes for children</span></a>
+          <a class="world__area" style="left:17.5%;top:72.5%;width:9.3%;height:14.4%" href="#where" data-needs="regions"><span class="vh">The signpost: see where the children we support live</span></a>
+        </div>
+      </div>
+      <h2 class="plaque plaque--title world__title">Follow the path to see how we help</h2>
+      <ul class="spots">
+        <li><a class="plaque spot" href="#education"><img src="art/spot-school.webp" alt="" width="300" height="240"><span class="spot__place">Hollow Oak Primary</span><span class="spot__t">Education and our Primary Virtual School</span></a></li>
+        <li data-needs="secondary.providers"><a class="plaque spot" href="#secondary"><img src="art/spot-library.webp" alt="" width="300" height="240"><span class="spot__place">The library</span><span class="spot__t">Secondary learning</span></a></li>
+        <li><a class="plaque spot" href="#freddies-friends"><img src="art/spot-den.webp" alt="" width="300" height="240"><span class="spot__place">Fab's den</span><span class="spot__t">Freddie's Friends, for brothers and sisters</span></a></li>
+        <li><a class="plaque spot" href="#years"><img src="art/spot-post.webp" alt="" width="300" height="240"><span class="spot__place">The post office</span><span class="spot__t"><strong data-figure="all_time.gifts_sent">&nbsp;</strong> gifts and items sent</span></a></li>
+        <li data-needs="referrals"><a class="plaque spot" href="#partners"><img src="art/spot-shops.webp" alt="" width="300" height="240"><span class="spot__place">The shops</span><span class="spot__t">Together with our partners</span></a></li>
+        <li data-needs="regions"><a class="plaque spot" href="#where"><img src="art/spot-signpost.webp" alt="" width="300" height="240"><span class="spot__place">The signpost</span><span class="spot__t">Where the children we support live</span></a></li>
+        <li><a class="plaque spot" href="#what-changes"><img src="art/spot-park.webp" alt="" width="300" height="240"><span class="spot__place">The park</span><span class="spot__t">What changes for children</span></a></li>
+      </ul>
+    </div>
+  </section>
+
   <section class="meadow grain tiles" aria-label="Right now">
     <div class="wrap stops">
       <article class="stop">
@@ -154,6 +181,7 @@
       <div class="room__who"><img src="art/mr-elder.webp" alt="Mr Elder" width="393" height="555"></div>
       <div class="room__main">
         <h2 class="plaque plaque--title">Education</h2>
+        <figure class="scene scene--float"><img src="art/place-school.webp" alt="Hollow Oak Primary, with Miss Bell, the cook and Mr Elder outside" width="720" height="666" loading="lazy"></figure>
         <p class="room__story">When cancer keeps a child out of school, we keep their learning going: live lessons in our Primary Virtual School, tuition close to home, and secondary learning with our partners.</p>
         <div class="poster poster--b">
           <h3>Children learning with us each month</h3>
@@ -202,8 +230,13 @@
 
   <section class="plain plain--pad" id="secondary" data-needs="secondary.providers">
     <div class="wrap">
-      <h2 class="plaque plaque--title">Secondary learning</h2>
-      <p class="room__story">For young people at secondary school we fund places and lessons with our partners, so learning carries on through treatment. These are the young people we supported in <span data-secondary-period>the past year</span>.</p>
+      <div class="plain__head">
+        <div>
+          <h2 class="plaque plaque--title">Secondary learning</h2>
+          <p class="room__story">For young people at secondary school we fund places and lessons with our partners, so learning carries on through treatment. These are the young people we supported in <span data-secondary-period>the past year</span>.</p>
+        </div>
+        <figure class="scene"><img src="art/place-library.webp" alt="The library in Fab Fox World, its windows full of books" width="720" height="657" loading="lazy"></figure>
+      </div>
       <div class="providers" data-providers></div>
     </div>
   </section>
@@ -233,6 +266,7 @@
     <div class="wrap">
       <h2 class="plaque plaque--title">Together with our partners</h2>
       <p class="room__story">Many families find us through the charities and hospital teams who already know them. Every referral is a child reached sooner, and we are proud of what we do together.</p>
+      <figure class="scene scene--wide"><img src="art/place-high-street.webp" alt="The high street in Fab Fox World: the greengrocer, the bakery, the post office, the bank, the bookshop and the toy shop, side by side" width="1500" height="684" loading="lazy"></figure>
       <div class="partners" data-partners data-needs="referrals.partners"></div>
       <div class="poster poster--a partners__routes" data-needs="referrals.routes">
         <h3>How children and young people reach us</h3>
@@ -316,6 +350,6 @@
   </div>
 </footer>
 
-<script src="../app.js?v=7" defer></script>
+<script src="../app.js?v=8" defer></script>
 </body>
 </html>

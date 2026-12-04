@@ -376,3 +376,38 @@ h3 { font-weight: 700; font-size: 1.1rem; line-height: 1.3; margin-bottom: .85re
 .plain--pad .plaque--title { font-family: var(--body); font-style: italic; font-weight: 700; }
 .ukmap__region { stroke-width: 2.8; }
 .ukmap__svg > g:first-child { filter: url(#wobble); }
+
+/* ---------- Explore Fab Fox World: the real picture map from the books, with places you can follow ---------- */
+.world { padding: clamp(1.5rem, 1rem + 2vw, 2.5rem) 0 clamp(1rem, .6rem + 1.5vw, 2rem); }
+.world__frame { padding: clamp(.4rem, .2rem + .8vw, .8rem); transform: rotate(-.25deg); }
+.world__pic { position: relative; }
+.world__map { width: 100%; height: auto; border-radius: 10px 14px 9px 15px / 13px 9px 15px 10px; }
+.world__area { position: absolute; display: block; border-radius: 18px 24px 16px 26px / 22px 16px 26px 18px; }
+.world__area:hover, .world__area:focus-visible { outline: 4px solid var(--ink); outline-offset: 2px; background: rgba(255, 246, 230, .28); }
+.world__area[hidden], .spots li[hidden] { display: none; }
+.world__title { margin: 1.5rem 0 1rem; }
+.spots { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .9rem 1.1rem; }
+.spot { display: grid; grid-template-columns: 5rem minmax(0, 1fr); column-gap: .85rem; align-items: center; padding: .55rem .95rem .6rem .6rem; text-decoration: none; height: 100%; }
+.spot img { grid-row: 1 / span 2; width: 5rem; height: 4rem; border-radius: 10px 13px 9px 14px / 12px 9px 14px 10px; border: 2.5px solid var(--ink); object-fit: cover; }
+.spot__place { font-style: italic; font-weight: 700; line-height: 1.2; align-self: end; }
+.spot__t { font-size: var(--t-small); line-height: 1.3; align-self: start; }
+.spots li:nth-child(odd) .spot { transform: rotate(-.4deg); }
+.spots li:nth-child(even) .spot { transform: rotate(.4deg); }
+.spot:hover .spot__place, .spot:focus-visible .spot__place { text-decoration: underline; }
+
+/* scenes: real pictures from the books, framed like a poster on the wall */
+.scene { margin: 0; border: var(--line) solid var(--ink); border-radius: 16px 22px 14px 24px / 20px 14px 24px 16px; overflow: hidden; background: var(--white); transform: rotate(.6deg); }
+.scene img { width: 100%; height: auto; }
+.scene--float { float: right; width: min(40%, 13.5rem); margin: 0 0 .8rem 1.2rem; }
+.room__main .poster { clear: both; }
+.scene--wide { margin: 0 0 1.4rem; transform: rotate(-.3deg); max-width: 60rem; }
+.plain__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(11rem, 17rem); gap: var(--gap); align-items: center; margin-bottom: 1rem; }
+.mark--tall .mark__logo { height: 3.1rem; }
+@media (max-width: 44rem) {
+  .plain__head { grid-template-columns: minmax(0, 1fr); }
+  .plain__head .scene { max-width: 18rem; }
+  .scene--float { float: none; width: min(100%, 16rem); margin: .9rem 0; }
+}
+
+.partner .mark__logo { height: 2.5rem; max-width: 14rem; }
+.partner .mark--tall .mark__logo { height: 3.7rem; }

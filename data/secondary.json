@@ -1,0 +1,24 @@
+{
+  "note": "Kept by hand from the tutor invoices (SharePoint: Education > Secondary School Children > Secondary provision 2026). Counts only. Only providers with approved: true are published.",
+  "period_label": "2026",
+  "as_of": "2026-12-04",
+  "providers": [
+    {
+      "name": "hempTEACH",
+      "what": "A full online school timetable, Monday to Thursday",
+      "young_people": 25,
+      "logo": "assets/partner-hempteach.png",
+      "url": "https://hempteach.co.uk/",
+      "approved": true
+    },
+    {
+      "name": "Rose Tuition",
+      "what": "After-school tuition, one to one and in small groups",
+      "young_people": 15,
+      "lessons_delivered": 273,
+      "logo": "assets/partner-rose-tuition.png",
+      "approved": true,
+      "url": "https://rosetuition.com/"
+    }
+  ]
+}

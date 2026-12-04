@@ -1,10 +1,11 @@
 {
-  "schema": 2,
+  "schema": 3,
   "draft": true,
-  "draft_note": "These are real figures: Beacon on 4 December 2026 and Pencil Spaces to 30 November 2026. They are not signed off yet.",
+  "draft_note": "These are real figures: Beacon on 4 December 2026 and Primary Virtual School to 30 November 2026. They are not signed off yet.",
   "as_of": "2026-12-04",
   "pvs_as_of": "2026-11-30",
   "school_year_label": "2026/27",
+  "school_year_start": "September 2026",
   "headline": {
     "children_supported_now": 202,
     "education_children_now": 66,
@@ -12,6 +13,25 @@
     "ff_siblings_now": 134,
     "children_supported_ever": 231
   },
+  "all_time": {
+    "children_supported": 231,
+    "children_registered": 355,
+    "education_children": 91,
+    "gifts_sent": 134,
+    "pvs_minutes": 17319,
+    "pvs_lessons": 322
+  },
+  "years": [
+    {
+      "year": 2026,
+      "children_supported": 224,
+      "children_registered": 206,
+      "education_children": 88,
+      "gifts_sent": 83,
+      "pvs_minutes": 17319,
+      "pvs_lessons": 322
+    }
+  ],
   "registrations_by_month": [
     {
       "label": "Jan 2026",
@@ -117,7 +137,9 @@
     ]
   },
   "pvs": {
+    "basis": "lesson",
     "lessons_school_year": 142,
+    "attendances_school_year": null,
     "wellbeing_min_share": 0.3333,
     "minutes_by_month": [
       {
@@ -190,7 +212,28 @@
     ]
   },
   "links": {
-    "register": "",
-    "refer": ""
+    "register": "https://bemorefab.beaconforms.com/form/8ee2173c",
+    "refer": "https://bemorefab.beaconforms.com/form/c02ed8c7"
+  },
+  "secondary": {
+    "period_label": "2026",
+    "as_of": "2026-12-04",
+    "providers": [
+      {
+        "name": "hempTEACH",
+        "what": "A full online school timetable, Monday to Thursday",
+        "young_people": 25,
+        "logo": "assets/partner-hempteach.png",
+        "url": "https://hempteach.co.uk/"
+      },
+      {
+        "name": "Rose Tuition",
+        "what": "After-school tuition, one to one and in small groups",
+        "young_people": 15,
+        "lessons_delivered": 273,
+        "logo": "assets/partner-rose-tuition.png",
+        "url": "https://rosetuition.com/"
+      }
+    ]
   }
 }

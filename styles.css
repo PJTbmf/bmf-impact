@@ -257,3 +257,8 @@ a { color: inherit; text-underline-offset: .18em; }
 .where__poster .rows__row { grid-template-columns: minmax(7rem, 42%) 1fr auto; }
 .rows__row--small .rows__track { display: none; }
 .rows__row--small .rows__val { grid-column: 2 / -1; white-space: normal; }
+
+.mark--tall .mark__logo { height: 3.1rem; }
+
+.partner .mark__logo { height: 2.5rem; max-width: 14rem; }
+.partner .mark--tall .mark__logo { height: 3.7rem; }

@@ -418,9 +418,10 @@
       var img = new Image();
       img.onload = function () {
         img.className = 'mark__logo';
-        if (img.naturalWidth >= img.naturalHeight * 2.5) {
+        if (img.naturalWidth >= img.naturalHeight * 1.6) {
           // a wide logo already spells the name out, so it stands in for the text
           img.alt = name; box.textContent = ''; box.appendChild(img); box.classList.add('mark--logo');
+          if (img.naturalWidth < img.naturalHeight * 2.8) box.classList.add('mark--tall'); // two-line logos need more height
         } else {
           // a square badge sits beside the name
           img.alt = ''; box.insertBefore(img, box.firstChild); box.classList.add('mark--badge');

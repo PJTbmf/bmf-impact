@@ -1,15 +1,15 @@
 {
   "schema": 3,
   "draft": true,
-  "draft_note": "These are real figures: Beacon on 4 December 2026 and Primary Virtual School to 30 November 2026. They are not signed off yet.",
+  "draft_note": "These are real figures: Beacon on 4 December 2026 and Primary Virtual School to 4 December 2026. They are not signed off yet.",
   "as_of": "2026-12-04",
-  "pvs_as_of": "2026-11-30",
+  "pvs_as_of": "2026-12-04",
   "school_year_label": "2026/27",
   "school_year_start": "September 2026",
   "headline": {
     "children_supported_now": 202,
     "education_children_now": 66,
-    "pvs_minutes_school_year": 7583,
+    "pvs_minutes_school_year": 7764,
     "ff_siblings_now": 134,
     "children_supported_ever": 231
   },
@@ -18,8 +18,8 @@
     "children_registered": 355,
     "education_children": 91,
     "gifts_sent": 134,
-    "pvs_minutes": 17319,
-    "pvs_lessons": 322
+    "pvs_minutes": 17079,
+    "pvs_lessons": 338
   },
   "years": [
     {
@@ -28,8 +28,8 @@
       "children_registered": 206,
       "education_children": 88,
       "gifts_sent": 83,
-      "pvs_minutes": 17319,
-      "pvs_lessons": 322
+      "pvs_minutes": 17079,
+      "pvs_lessons": 338
     }
   ],
   "registrations_by_month": [
@@ -137,25 +137,29 @@
     ]
   },
   "pvs": {
-    "basis": "lesson",
-    "lessons_school_year": 142,
-    "attendances_school_year": null,
+    "basis": "child",
+    "lessons_school_year": 158,
+    "attendances_school_year": 196,
     "wellbeing_min_share": 0.3333,
     "minutes_by_month": [
       {
         "label": "Sep 2026",
-        "value": 2755
+        "value": 2440
       },
       {
         "label": "Oct 2026",
-        "value": 2117
+        "value": 1835
       },
       {
         "label": "Nov 2026",
-        "value": 2711
+        "value": 2793
+      },
+      {
+        "label": "Dec 2026",
+        "value": 696
       }
     ],
-    "minutes_since_records_began": 17319,
+    "minutes_since_records_began": 17079,
     "records_began": "2026-02"
   },
   "freddies_friends": {
@@ -236,6 +240,52 @@
       }
     ]
   },
+  "regions": [
+    {
+      "label": "East Midlands",
+      "value": 35
+    },
+    {
+      "label": "South East",
+      "value": 35
+    },
+    {
+      "label": "Yorkshire and the Humber",
+      "value": 30
+    },
+    {
+      "label": "West Midlands",
+      "value": 20
+    },
+    {
+      "label": "London",
+      "value": 15
+    },
+    {
+      "label": "North West",
+      "value": 15
+    },
+    {
+      "label": "East of England",
+      "value": 10
+    },
+    {
+      "label": "South West",
+      "value": 10
+    },
+    {
+      "label": "Wales",
+      "value": 5
+    },
+    {
+      "label": "North East",
+      "value": null
+    },
+    {
+      "label": "Scotland",
+      "value": null
+    }
+  ],
   "referrals": {
     "partners": [
       {
@@ -249,17 +299,27 @@
         "name": "Teenage Cancer Trust",
         "kind": "refers",
         "value": null,
+        "logo": "assets/partner-teenage-cancer-trust.png",
         "url": "https://www.teenagecancertrust.org/"
       },
       {
         "name": "Anthony Nolan",
         "kind": "with",
         "value": null,
-        "note": "Through our Fab People Project we run workshops in schools and colleges, then return to take swabs so young people can join the stem cell register. One young person has already gone on to donate stem cells.",
+        "note": "Our FAB People Project visits schools and colleges to talk with 16 to 18 year olds about stem cell, blood and organ donation. About a week later we come back, so anyone who chooses to can join the Anthony Nolan stem cell register with a cheek swab. One young person has already gone on to donate stem cells.",
         "logo": "assets/partner-anthony-nolan.svg",
         "url": "https://www.anthonynolan.org/"
       }
     ],
-    "routes": []
+    "routes": [
+      {
+        "label": "Self-referral",
+        "value": 88
+      },
+      {
+        "label": "Professional referral",
+        "value": 30
+      }
+    ]
   }
 }

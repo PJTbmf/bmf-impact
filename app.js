@@ -11,6 +11,9 @@
   var SVGNS = 'http://www.w3.org/2000/svg';
   var nf = new Intl.NumberFormat('en-GB');
   var nfCompact = new Intl.NumberFormat('en-GB', { notation: 'compact', maximumFractionDigits: 1 });
+  var gbp = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: 0 });
+  // pages in a sub-folder reach the shared folders (assets, data) through the same path as the feed
+  var BASE = FEED_URL.replace(/data\/[^\/]+$/, '');
 
   function all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
 
@@ -349,16 +352,169 @@
     window.parent.postMessage({ type: 'bmf-impact-height', height: h }, '*'); // carries a height only
   }
 
+  // minutes shown as hours and minutes, e.g. 7253 -> "120h 53m" and "120 hours 53 minutes"
+  function hm(m, long) {
+    if (!isNumber(m)) return null;
+    m = Math.floor(m);
+    var h = Math.floor(m / 60), r = m % 60;
+    return long ? nf.format(h) + (h === 1 ? ' hour ' : ' hours ') + r + (r === 1 ? ' minute' : ' minutes') : nf.format(h) + 'h ' + r + 'm';
+  }
+
+  // ---------- the years: all time and finished years on one side, this year on its own ----------
+  var YEAR_LINES = [
+    ['children_supported', 'children and young people supported'],
+    ['children_registered', 'children and young people registered'],
+    ['education_children', 'children supported with their learning'],
+    ['gifts_sent', 'gifts and items sent'],
+    ['pvs_minutes', 'of Primary Virtual School teaching', true]
+  ];
+
+  function figureList(block, lines) {
+    var dl = el('dl', 'yr__list');
+    lines.forEach(function (ln) {
+      if (!(ln[0] in block)) return; // not held: leave the line out rather than show a gap
+      var v = block[ln[0]];
+      var text = ln[2] ? hm(v, false) : (hidden(v, true) ? '<5' : nf.format(v));
+      if (text === null) return;
+      var row = el('div');
+      row.appendChild(el('dt', null, text));
+      row.appendChild(el('dd', null, ln[1]));
+      dl.appendChild(row);
+    });
+    return dl;
+  }
+
+  function yearCard(title, sub, block, cls) {
+    var card = el('article', 'plaque yr ' + cls);
+    card.appendChild(el('h3', 'yr__title', title));
+    if (sub) card.appendChild(el('p', 'yr__sub', sub));
+    card.appendChild(figureList(block, YEAR_LINES));
+    return card;
+  }
+
+  function setUpYears(feed) {
+    var host = document.querySelector('[data-years]');
+    if (!host || !feed.all_time) return;
+    var years = Array.isArray(feed.years) ? feed.years.filter(function (y) { return y && isNumber(y.year); }) : [];
+    var thisYear = +(feed.as_of || '').slice(0, 4);
+    var past = el('div', 'years__past'), now = el('div', 'years__now');
+    years.sort(function (a, b) { return b.year - a.year; }).forEach(function (y) {
+      if (y.year === thisYear) now.appendChild(yearCard(y.year + ' so far', '1 January to ' + longDate(feed.as_of), y, 'yr--now'));
+      else past.appendChild(yearCard(y.year + ' in review', '1 January to 31 December ' + y.year, y, 'yr--done'));
+    });
+    past.appendChild(yearCard('Since our records began', 'Every year added together', feed.all_time, 'yr--all'));
+    host.textContent = '';
+    host.appendChild(past);
+    if (now.childNodes.length) host.appendChild(now);
+    else host.classList.add('years--one');
+    if (past.childNodes.length > 1) host.classList.add('years--wide'); // room for a finished year beside all time
+  }
+
+  // ---------- partners: their own logo when we hold the file, otherwise their name ----------
+  function partnerMark(name, logo) {
+    var box = el('span', 'mark');
+    box.appendChild(el('span', 'mark__name', name));
+    if (typeof logo === 'string' && /^assets\/partner-[a-z0-9-]+\.(png|svg|webp)$/.test(logo)) {
+      var img = new Image();
+      img.onload = function () {
+        img.className = 'mark__logo';
+        if (img.naturalWidth >= img.naturalHeight * 2.5) {
+          // a wide logo already spells the name out, so it stands in for the text
+          img.alt = name; box.textContent = ''; box.appendChild(img); box.classList.add('mark--logo');
+        } else {
+          // a square badge sits beside the name
+          img.alt = ''; box.insertBefore(img, box.firstChild); box.classList.add('mark--badge');
+        }
+        postHeight();
+      };
+      img.src = BASE + logo;
+    }
+    return box;
+  }
+
+  function setUpMarks() {
+    all('[data-mark]').forEach(function (n) {
+      n.textContent = '';
+      n.appendChild(partnerMark(n.getAttribute('data-mark'), n.getAttribute('data-logo')));
+    });
+  }
+
+  // secondary learning: one card for each partner, from counts kept by hand
+  function setUpProviders(feed) {
+    var host = document.querySelector('[data-providers]');
+    var sec = feed.secondary;
+    if (!host || !sec || !Array.isArray(sec.providers)) return;
+    host.textContent = '';
+    sec.providers.forEach(function (p) {
+      var card = el('article', 'plaque provider');
+      var head = el('h3', 'provider__name');
+      head.appendChild(partnerMark(p.name, p.logo));
+      card.appendChild(head);
+      if (p.what) card.appendChild(el('p', 'provider__what', p.what));
+      card.appendChild(figureList(p, [['young_people', 'young people supported'], ['lessons_delivered', 'lessons delivered']]));
+      host.appendChild(card);
+    });
+    all('[data-secondary-period]').forEach(function (n) { if (sec.period_label) n.textContent = sec.period_label; });
+  }
+
+  // partners who refer families to us: chosen by hand, with a number only when it is 5 or more
+  function setUpPartners(feed) {
+    var host = document.querySelector('[data-partners]');
+    var list = pick(feed, 'referrals.partners');
+    if (!host || !Array.isArray(list)) return;
+    host.textContent = '';
+    list.forEach(function (p) {
+      var url = safeLink(p.url);
+      var card = el(url ? 'a' : 'div', 'plaque partner');
+      if (url) { card.href = url; card.target = '_top'; card.rel = 'noopener'; }
+      card.appendChild(partnerMark(p.name, p.logo));
+      if (isNumber(p.value) && p.value >= SMALL) card.appendChild(el('span', 'partner__n', nf.format(p.value) + ' children and young people referred'));
+      host.appendChild(card);
+    });
+  }
+
+  // ---------- the map: a rainbow on every UK region where we have supported a child ----------
+  function setUpMap(feed) {
+    var host = document.querySelector('[data-map]');
+    var items = feed.regions;
+    if (!host || !Array.isArray(items) || !items.length) return;
+    fetch(BASE + 'assets/uk-regions.json')
+      .then(function (r) { if (!r.ok) throw new Error('map ' + r.status); return r.json(); })
+      .then(function (geo) {
+        var by = {};
+        items.forEach(function (it) { by[it.label] = it.value; });
+        var root = svg('svg', { viewBox: geo.viewBox, role: 'img', 'class': 'ukmap__svg' });
+        root.setAttribute('aria-label', 'Map of the UK. A rainbow marks each region where we have supported children and young people. The numbers are in the list.');
+        var land = svg('g', {}), marks = svg('g', {});
+        geo.regions.forEach(function (rg) {
+          var v = by[rg.name];
+          var on = v === null || (isNumber(v) && v > 0); // null means fewer than 5: marked, but no number
+          land.appendChild(svg('path', { d: rg.d, 'class': 'ukmap__region' + (on ? ' is-on' : '') }));
+          if (!on) return;
+          var g = svg('g', { transform: 'translate(' + rg.x + ',' + rg.y + ')' });
+          [[15, 'a'], [10, 'b'], [5, 'c']].forEach(function (a) {
+            g.appendChild(svg('path', { 'class': 'ukmap__arc ukmap__arc--' + a[1], d: 'M' + (-a[0]) + ',2 A' + a[0] + ',' + a[0] + ' 0 0 1 ' + a[0] + ',2' }));
+          });
+          if (isNumber(v) && v >= SMALL) {
+            var t = svg('text', { 'class': 'ukmap__n', x: 0, y: 22, 'text-anchor': 'middle' });
+            t.textContent = nf.format(v);
+            g.appendChild(t);
+          }
+          marks.appendChild(g);
+        });
+        root.appendChild(land); root.appendChild(marks);
+        host.textContent = '';
+        host.appendChild(root);
+        host.parentNode.classList.add('has-map');
+        if (geo.credit) all('[data-map-credit]').forEach(function (n) { n.textContent = geo.credit; n.hidden = false; });
+        postHeight();
+      })
+      .catch(function () { host.hidden = true; });
+  }
+
   function start(feed) {
     var mins = pick(feed, 'headline.pvs_minutes_school_year');
     var share = pick(feed, 'pvs.wellbeing_min_share');
-    // minutes shown as hours and minutes, e.g. 7253 -> "120h 53m" and "120 hours 53 minutes"
-    function hm(m, long) {
-      if (!isNumber(m)) return null;
-      m = Math.floor(m);
-      var h = Math.floor(m / 60), r = m % 60;
-      return long ? nf.format(h) + (h === 1 ? ' hour ' : ' hours ') + r + (r === 1 ? ' minute' : ' minutes') : nf.format(h) + 'h ' + r + 'm';
-    }
     // a third of Primary Virtual School time is always wellbeing; rounded down so the claim holds
     var well = isNumber(mins) && isNumber(share) ? Math.floor(mins * share) : null;
     feed.computed = {
@@ -366,6 +522,18 @@
       pvs_wellbeing_time: hm(well, false), pvs_wellbeing_time_long: hm(well, true),
       pvs_time_since_start: hm(pick(feed, 'pvs.minutes_since_records_began'), false)
     };
+    var fund = feed.fundraising;
+    if (fund && isNumber(fund.raised_all_time)) {
+      feed.computed.fund_all = gbp.format(fund.raised_all_time);
+      feed.computed.fund_year = isNumber(fund.raised_year) ? gbp.format(fund.raised_year) : null;
+      feed.computed.fund_year_label = String(fund.year || '');
+    }
+    // Primary Virtual School wording: "child" when each child's own time is counted, "lesson" when a lesson counts once
+    var basis = pick(feed, 'pvs.basis') === 'child' ? 'child' : 'lesson';
+    all('[data-basis]').forEach(function (n) { if (n.getAttribute('data-basis') !== basis) n.parentNode.removeChild(n); });
+    if (typeof feed.school_year_start === 'string' && feed.school_year_start) {
+      all('[data-sy-start]').forEach(function (n) { n.textContent = feed.school_year_start; });
+    }
     // "since February 2026": the month the Pencil Spaces records begin
     var began = pick(feed, 'pvs.records_began');
     if (typeof began === 'string' && /^\d{4}-\d{2}$/.test(began)) {
@@ -387,6 +555,11 @@
     fillFigures(feed);
     setUpRows(feed);
     setUpColumns(feed);
+    setUpYears(feed);
+    setUpMarks();
+    setUpProviders(feed);
+    setUpPartners(feed);
+    setUpMap(feed);
     setUpButtons(feed);
     postHeight();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(postHeight);

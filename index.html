@@ -48,9 +48,9 @@
     </article>
     <article class="tile tile--brown">
       <h2 class="tile__name">Primary Virtual School</h2>
-      <p class="tile__lead">This school year our teachers have taught</p>
+      <p class="tile__lead"><span data-basis="lesson">This school year our teachers have taught</span><span data-basis="child">This school year children have had</span></p>
       <p class="tile__figure" data-figure="computed.pvs_time">&nbsp;</p>
-      <p class="tile__unit">of live lessons (<span data-figure="computed.pvs_time_long">&nbsp;</span>)</p>
+      <p class="tile__unit"><span data-basis="lesson">of live lessons</span><span data-basis="child">of live teaching</span> (<span data-figure="computed.pvs_time_long">&nbsp;</span>)</p>
       <a class="tile__link" href="#virtual-school">See the Virtual School</a>
     </article>
     <article class="tile tile--ink">
@@ -60,6 +60,21 @@
       <p class="tile__unit">brothers and sisters are part of Freddie's Friends</p>
       <a class="tile__link" href="#freddies-friends">See Freddie's Friends</a>
     </article>
+  </section>
+
+  <section class="years-band" id="years" data-needs="all_time">
+    <div class="wrap">
+      <h2>Year by year</h2>
+      <p class="band__lead">Each year is kept on its own, so a new year starts fresh and nothing from the year before is lost.</p>
+      <div class="years" data-years></div>
+      <div class="fund" data-needs="fundraising">
+        <h3>Raised online by our supporters</h3>
+        <dl class="year__list fund__list">
+          <div><dt data-figure="computed.fund_year">&nbsp;</dt><dd>raised online in <span data-figure="computed.fund_year_label">this year</span></dd></div>
+          <div><dt data-figure="computed.fund_all">&nbsp;</dt><dd>raised online since our records began</dd></div>
+        </dl>
+      </div>
+    </div>
   </section>
 
   <section class="need" id="need">
@@ -125,10 +140,12 @@
       <div class="story story--brown">
         <h2>Primary Virtual School</h2>
         <p>Live lessons with qualified primary teachers, every school day. Wellbeing and confidence come first, and we work alongside each child's own school.</p>
-        <p class="story__now">This school year our teachers have taught <strong data-figure="computed.pvs_time_long">&nbsp;</strong> of live lessons.</p>
+        <p class="story__now" data-basis="lesson">This school year our teachers have taught <strong data-figure="computed.pvs_time_long">&nbsp;</strong> of live lessons.</p>
+        <p class="story__now" data-basis="child">This school year children have had <strong data-figure="computed.pvs_time_long">&nbsp;</strong> of live teaching.</p>
+        <p class="credit"><span>Our online classroom is</span> <span data-mark="Pencil Spaces" data-logo="assets/partner-pencil-spaces.png"></span></p>
       </div>
       <div class="plot">
-        <h3>Minutes of live lessons taught each month this school year</h3>
+        <h3><span data-basis="lesson">Minutes of live lessons taught each month this school year</span><span data-basis="child">Minutes of live teaching children had each month this school year</span></h3>
         <div class="chart" data-columns="pvs.minutes_by_month" data-unit="minutes"></div>
       </div>
       <div class="year">
@@ -136,10 +153,19 @@
         <dl class="year__list">
           <div><dt data-figure="computed.pvs_time">&nbsp;</dt><dd>of live teaching</dd></div>
           <div><dt data-figure="pvs.lessons_school_year">&nbsp;</dt><dd>live lessons taught</dd></div>
+          <div data-basis="child"><dt data-figure="pvs.attendances_school_year">&nbsp;</dt><dd>times a child joined a live lesson</dd></div>
           <div><dt data-figure="computed.pvs_time_since_start">&nbsp;</dt><dd>of live teaching since <span data-began>our records began</span></dd></div>
-          <div><dt data-figure="computed.pvs_wellbeing_time">&nbsp;</dt><dd>of wellbeing support. A third of our Primary Virtual School time is always for wellbeing.</dd></div>
+          <div><dt data-figure="computed.pvs_wellbeing_time">&nbsp;</dt><dd>of wellbeing support since <span data-sy-start>September</span>. A third of our Primary Virtual School time is always for wellbeing.</dd></div>
         </dl>
       </div>
+    </div>
+  </section>
+
+  <section class="service" id="secondary" data-needs="secondary.providers">
+    <div class="wrap">
+      <h2>Secondary learning</h2>
+      <p class="band__lead">For young people at secondary school we fund places and lessons with our partners, so learning carries on through treatment. These are the young people we supported in <span data-secondary-period>the past year</span>.</p>
+      <div class="providers" data-providers></div>
     </div>
   </section>
 
@@ -163,15 +189,29 @@
     </div>
   </section>
 
+  <section class="service" id="partners" data-needs="referrals">
+    <div class="wrap">
+      <h2>Together with our partners</h2>
+      <p class="band__lead">Many families find us through the charities and hospital teams who already know them. Every referral is a child reached sooner, and we are proud of what we do together.</p>
+      <div class="partners" data-partners data-needs="referrals.partners"></div>
+      <div class="plot partners__routes" data-needs="referrals.routes">
+        <h3>How children and young people reach us</h3>
+        <div data-rows="referrals.routes" data-unit="children and young people"></div>
+      </div>
+    </div>
+  </section>
+
   <section class="where" id="where" data-needs="regions">
     <div class="wrap where__grid">
       <div>
         <h2>Where the children we support live</h2>
-        <p>We support families right across the UK. To protect children's privacy we round these figures to the nearest 5, and we never show a number smaller than 5.</p>
+        <p>We support families right across the UK. To protect children's privacy we round these figures to the nearest 5, and we never show a number smaller than 5. A rainbow on the map marks each region where we have supported a child.</p>
       </div>
-      <div class="plot">
-        <h3 class="vh">Children and young people we are supporting, by UK region</h3>
+      <div class="plot where__poster">
+        <h3 class="vh">Children and young people we have supported, by UK region</h3>
+        <div class="ukmap" data-map></div>
         <div data-rows="regions" data-unit="children and young people"></div>
+        <p class="where__credit" data-map-credit hidden></p>
       </div>
     </div>
   </section>
@@ -191,7 +231,10 @@
       <dl class="defs">
         <div><dt>Children and young people we have supported</dt><dd>Every child and young person, including brothers and sisters, with a support journey on our records, past or present.</dd></div>
         <div><dt>Learning with us</dt><dd>Children and young people with education support from us open in the past seven days.</dd></div>
-        <div><dt>Minutes of live lessons</dt><dd>Minutes of live online sessions with at least one child since 1 September: classes, one-to-one tutor sessions and welcome sessions. Sessions with only staff in them are left out.</dd></div>
+        <div data-basis="lesson"><dt>Minutes of live lessons</dt><dd>Minutes of live online sessions with at least one child since 1 September: classes, one-to-one tutor sessions and welcome sessions. Sessions with only staff in them are left out.</dd></div>
+        <div data-basis="child"><dt>Live teaching time</dt><dd>Each child's own time in live online lessons since 1 September. Two children in a 45-minute lesson count as 90 minutes. Time with only staff in the room is left out.</dd></div>
+        <div><dt>Year by year</dt><dd>Each calendar year runs from 1 January to 31 December and is kept on its own. When a new year starts, the finished year stays as it was.</dd></div>
+        <div data-needs="secondary.providers"><dt>Secondary learning</dt><dd>Young people whose places or lessons we funded with our partners, counted from our tutor invoices. Where a partner runs an open online school that can be joined live or watched back, we count places, not attendance.</dd></div>
         <div><dt>Freddie's Friends</dt><dd>Brothers and sisters of a child with cancer who are part of Freddie's Friends today.</dd></div>
         <div><dt>Privacy</dt><dd>These are totals only. Nothing here can identify a child or a family. Any count under 5 is hidden.</dd></div>
         <div><dt>How often it updates</dt><dd>From BeMoreFab's own records. Last updated <span data-date>today</span>.</dd></div>
@@ -218,6 +261,6 @@
   <p>BeMoreFab Children's Cancer Charity. Numbers last updated <span data-date>today</span>.</p>
 </footer>
 
-<script src="app.js?v=5" defer></script>
+<script src="app.js?v=6" defer></script>
 </body>
 </html>

@@ -198,3 +198,60 @@ a { color: inherit; text-underline-offset: .18em; }
 @media (forced-colors: active) {
   .rows__bar, .chart .c-bar { forced-color-adjust: none; background: CanvasText; fill: CanvasText; }
 }
+
+/* ---------- year by year: finished years and all time on one side, this year on its own ---------- */
+.years { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap); align-items: start; margin-top: .5rem; }
+.years--wide { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.years--one { grid-template-columns: minmax(0, 1fr); }
+.years__past { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--gap); align-items: start; }
+.years__now { display: grid; }
+.yr { padding: 1.15rem 1.35rem 1.3rem; }
+.yr__title { font-family: var(--body); font-style: italic; font-weight: 700; font-size: clamp(1.25rem, 1rem + .8vw, 1.6rem); line-height: 1.2; margin-bottom: .15rem; }
+.yr__sub { font-size: var(--t-small); font-style: italic; }
+.yr__list { margin: .8rem 0 0; display: grid; gap: .6rem; }
+.yr__list > div { display: grid; grid-template-columns: 7.9rem minmax(0, 1fr); column-gap: .85rem; align-items: baseline; }
+.yr__list dt { font-weight: 700; font-size: 1.45rem; line-height: 1.15; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.yr__list dd { margin: 0; line-height: 1.35; }
+.fund { margin-top: var(--gap); }
+@media (max-width: 54rem) { .years { grid-template-columns: minmax(0, 1fr); } .years__now { order: -1; } }
+
+/* ---------- partners: a logo when we hold the file, otherwise the name ---------- */
+.mark { display: inline-flex; align-items: center; }
+.mark__name { font-weight: 700; }
+.mark--logo { background: #FFFDF7; border: 2px solid var(--ink); border-radius: 10px 13px 9px 14px; padding: .3rem .6rem; }
+.mark__logo { display: block; height: 1.7rem; width: auto; max-width: 12rem; object-fit: contain; }
+.mark--badge { gap: .7rem; }
+.mark--badge .mark__logo { height: 3rem; border-radius: 6px; }
+.credit { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .55rem; font-size: var(--t-small); }
+.providers, .partners { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--gap); margin-top: .5rem; }
+.provider { padding: 1.15rem 1.35rem 1.3rem; }
+.provider__name { font-size: 1.35rem; line-height: 1.2; min-height: 2.75rem; display: flex; align-items: center; margin-bottom: .35rem; }
+.provider__what { font-style: italic; line-height: 1.4; }
+.partner { display: flex; flex-direction: column; gap: .45rem; align-items: flex-start; justify-content: center; padding: 1rem 1.25rem; min-height: 4.5rem; text-decoration: none; }
+.partner__n { font-size: var(--t-small); }
+.partners__routes { margin-top: var(--gap); max-width: 46rem; }
+
+/* ---------- the map ---------- */
+.where__poster.has-map { display: grid; grid-template-columns: minmax(11rem, 19rem) minmax(0, 1fr); gap: 1rem var(--gap); align-items: center; }
+.ukmap__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ukmap__region { fill: var(--cream); stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
+.ukmap__region.is-on { fill: #BFD88E; }
+.ukmap__arc { fill: none; stroke-width: 4.3; stroke-linecap: round; }
+.ukmap__arc--a { stroke: #FE4D02; }
+.ukmap__arc--b { stroke: #FF9416; }
+.ukmap__arc--c { stroke: #F0B913; }
+.ukmap__n { font: 700 19px var(--body); fill: var(--ink); paint-order: stroke; stroke: #FFFDF7; stroke-width: 4px; stroke-linejoin: round; }
+.where__credit { grid-column: 1 / -1; font-size: .78rem; line-height: 1.35; margin-top: .4rem; }
+@media (max-width: 58rem) { .where__poster.has-map { grid-template-columns: minmax(0, 1fr); } .ukmap { max-width: 17rem; margin: 0 auto; } }
+
+/* ---------- plain page only ---------- */
+.years-band { padding: clamp(2.25rem, 1.5rem + 3.2vw, 4.25rem) 0 0; }
+.band__lead { max-width: 64ch; margin: .8rem 0 1.4rem; }
+.yr, .provider, .partner { background: #FFFDF7; border: 2px solid var(--ink); border-radius: 14px; }
+.yr--now { background: var(--paper); }
+.credit { margin-top: .9rem; }
+.fund__list { grid-template-columns: repeat(auto-fit, minmax(14rem, 18rem)); }
+.where__poster .where__credit { color: var(--ink-soft); }
+.where__poster .rows__row { grid-template-columns: minmax(7rem, 42%) 1fr auto; }
+.rows__row--small .rows__track { display: none; }
+.rows__row--small .rows__val { grid-column: 2 / -1; white-space: normal; }

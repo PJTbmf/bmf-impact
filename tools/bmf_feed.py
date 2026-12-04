@@ -12,7 +12,8 @@ Rules
   - Only totals. The script refuses any input with columns it does not expect.
   - Public file: any monthly count from 1 to 4 is written as null (shown as "<5").
   - A third of Primary Virtual School time is always wellbeing; it is rounded down.
-  - UK regions are rounded to the nearest 5. Partners are only named if a person has approved them by hand.
+  - UK regions are rounded to the nearest 5; a region with no children is not listed, and the Channel Islands and Isle of Man
+    are left out unless the count is 5 or more. Partners are only named if a person has approved them by hand.
   - A finished calendar year is carried forward from the live file, so it is never lost.
 """
 import argparse, csv, datetime as dt, io, json, re, sys
@@ -160,6 +161,7 @@ FUND_GIFTS = "Fundraising: online donations"
 LONG_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
                "September", "October", "November", "December"]
 FIRST_YEAR = 2026   # Beacon holds full records from 2026; earlier years are only partly there, so they are not shown as a year
+SMALL_AREAS = ("channel islands and isle of man",)   # left out of the public regions unless the count is 5 or more
 LOGO_PATH = re.compile(r"^assets/partner-[a-z0-9-]+\.(png|svg|webp)$")
 
 
@@ -293,7 +295,7 @@ def referrals_block(path, vals):
         item = {"name": name, "kind": "with" if p.get("kind") == "with" else "refers",
                 "value": v if (v is not None and v >= 5) else None}
         if str(p.get("note") or "").strip():
-            item["note"] = clean_text(p.get("note"), "partner note", 240)
+            item["note"] = clean_text(p.get("note"), "partner note", 320)
         if clean_logo(p.get("logo")): item["logo"] = clean_logo(p.get("logo"))
         if clean_link(p.get("url")): item["url"] = clean_link(p.get("url"))
         partners.append(item)
@@ -369,9 +371,16 @@ def cmd_public(a):
         if b:
             years[y] = b   # a year still in the feed is refreshed, so late entries are picked up
 
-    regions = [{"label": m[len(REGION_PREFIX):], "value": round5(v)} for (m, p), v in vals.items()
-               if m.startswith(REGION_PREFIX) and p == "All time" and m[len(REGION_PREFIX):].strip()
-               and not m[len(REGION_PREFIX):].lower().startswith("no uk postcode")]
+    regions = []
+    for (m, p), v in vals.items():
+        if not m.startswith(REGION_PREFIX) or p != "All time":
+            continue
+        place = m[len(REGION_PREFIX):].strip()
+        if not place or place.lower().startswith("no uk postcode") or v <= 0:
+            continue   # a region we have not reached yet is simply not listed
+        if place.lower() in SMALL_AREAS and v < 5:
+            continue   # so few people live there that even "fewer than 5" could point to a family
+        regions.append({"label": place, "value": round5(v)})
     regions.sort(key=lambda r: (-(r["value"] or 0), r["label"]))
 
     feed = {

@@ -290,12 +290,16 @@ def referrals_block(path, vals):
             continue
         name = clean_text(p.get("name"), "partner name", 80)
         v = vals.get((PARTNER_PREFIX + str(p.get("feed_name") or name), "All time"))
-        item = {"name": name, "value": v if (v is not None and v >= 5) else None}
+        item = {"name": name, "kind": "with" if p.get("kind") == "with" else "refers",
+                "value": v if (v is not None and v >= 5) else None}
+        if str(p.get("note") or "").strip():
+            item["note"] = clean_text(p.get("note"), "partner note", 240)
         if clean_logo(p.get("logo")): item["logo"] = clean_logo(p.get("logo"))
         if clean_link(p.get("url")): item["url"] = clean_link(p.get("url"))
         partners.append(item)
     routes = [{"label": m[len(ROUTE_PREFIX):], "value": small(v)} for (m, p), v in vals.items()
-              if m.startswith(ROUTE_PREFIX) and p == "All time" and m[len(ROUTE_PREFIX):].strip()]
+              if m.startswith(ROUTE_PREFIX) and p == "All time" and m[len(ROUTE_PREFIX):].strip()
+              and m[len(ROUTE_PREFIX):].strip().lower() != "not recorded"]
     routes.sort(key=lambda r: -(r["value"] or 0))
     if not partners and not routes:
         return None

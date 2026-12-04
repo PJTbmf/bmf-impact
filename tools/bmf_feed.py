@@ -5,15 +5,17 @@ Commands
   pencil-merge  Add a Pencil Spaces read (JSON from pencil_sessions.js) to the month table.
   pencil-feed   Turn the month table into a CSV shaped like the Fabbie feed, for Power BI and Fabbie.
   public        Build data/public-feed.json for the impact dashboards from the Fabbie feed CSV
-                and the Pencil Spaces month table.
+                (and, until the feed carries Primary Virtual School lines, the Pencil Spaces month table).
   partner       Build a partner's page file (for example data/thrive-feed.json) from the Fabbie feed CSV.
 
 Rules
   - Only totals. The script refuses any input with columns it does not expect.
   - Public file: any monthly count from 1 to 4 is written as null (shown as "<5").
   - A third of Primary Virtual School time is always wellbeing; it is rounded down.
+  - UK regions are rounded to the nearest 5. Partners are only named if a person has approved them by hand.
+  - A finished calendar year is carried forward from the live file, so it is never lost.
 """
-import argparse, csv, datetime as dt, io, json, sys
+import argparse, csv, datetime as dt, io, json, re, sys
 
 MONTHS_TABLE_COLS = ["Month", "Sessions", "Minutes", "Staff-only sessions left out", "Staff-only minutes left out", "Data as of"]
 FEED_COLS = ["Metric", "Period", "Value", "From", "To", "Data as of"]
@@ -144,12 +146,168 @@ def cmd_pencil_feed(a):
 
 
 # ---------------- public file for the dashboards ----------------
+REGISTER_FORM = "https://bemorefab.beaconforms.com/form/8ee2173c"  # family registration (self-referral)
+REFER_FORM = "https://bemorefab.beaconforms.com/form/c02ed8c7"     # professional referral
+PVS = "Primary Virtual School: "
+PVS_CHILD = PVS + "child-minutes of teaching"   # Power BI v10 onwards: each child's own time in live lessons
+PVS_SESSIONS = PVS + "sessions with a child"
+PVS_ATTEND = PVS + "child attendances"
+REGION_PREFIX = "Children supported, by UK region: "   # Power BI v11 onwards
+ROUTE_PREFIX = "Referrals, by route: "                 # Power BI v11 onwards
+PARTNER_PREFIX = "Referrals, from partner: "           # Power BI v11 onwards
+FUND_RAISED = "Fundraising: raised online"             # Power BI v11 onwards
+FUND_GIFTS = "Fundraising: online donations"
+LONG_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
+               "September", "October", "November", "December"]
+FIRST_YEAR = 2026   # Beacon holds full records from 2026; earlier years are only partly there, so they are not shown as a year
+LOGO_PATH = re.compile(r"^assets/partner-[a-z0-9-]+\.(png|svg|webp)$")
+
+
+def long_date(s):
+    return "%d %s %d" % (int(s[8:10]), LONG_MONTHS[int(s[5:7]) - 1], int(s[:4]))
+
+
+def small(v):
+    """A count from 1 to 4 is never published."""
+    return None if 0 < v < 5 else v
+
+
+def round5(v):
+    """Regions: rounded to the nearest 5, and nothing under 5."""
+    return None if 0 < v < 5 else int(5 * ((v + 2) // 5))
+
+
+def load_json(path, default):
+    if not path:
+        return default
+    try:
+        return json.load(open(path, encoding="utf-8"))
+    except FileNotFoundError:
+        return default
+
+
+def clean_text(x, what, limit=140):
+    s = str(x or "").strip()
+    if len(s) > limit or "@" in s or "<" in s:
+        die("%s is too long or has characters that are not allowed" % what)
+    return s
+
+
+def clean_link(x):
+    s = str(x or "").strip()
+    return s if s.startswith("https://") and len(s) < 200 else ""
+
+
+def clean_logo(x):
+    s = str(x or "").strip()
+    return s if LOGO_PATH.match(s) else ""
+
+
+def pvs_from_feed(vals, as_of, sy):
+    """Primary Virtual School figures from the Fabbie feed (child-minutes). None if the feed has no such lines."""
+    if (PVS_CHILD, "All time") not in vals:
+        return None
+    month_keys = []
+    for (m, p) in vals:
+        if m == PVS_CHILD and p.startswith("Month "):
+            mon, yr = p[6:].split(" ")
+            month_keys.append(dt.date(int(yr), MON.index(mon) + 1, 1))
+    month_keys.sort()
+    if not month_keys:
+        return None
+    first = month_keys[0]
+    get = lambda m, p: vals.get((m, p))
+    years = {}
+    for (m, p) in vals:
+        if m == PVS_CHILD and p.startswith("Calendar year "):
+            y = int(p[14:])
+            if vals[(m, p)] > 0:
+                years[y] = {"pvs_minutes": vals[(m, p)], "pvs_lessons": get(PVS_SESSIONS, p)}
+    return {
+        "basis": "child", "as_of": as_of, "records_began": first.strftime("%Y-%m"),
+        "sy_minutes": get(PVS_CHILD, "This school year") or 0,
+        "sy_lessons": get(PVS_SESSIONS, "This school year") or 0,
+        "sy_attendances": get(PVS_ATTEND, "This school year"),
+        "by_month": [{"label": label(d), "value": vals[(PVS_CHILD, "Month " + label(d))]} for d in month_keys if d >= sy],
+        "all_minutes": vals[(PVS_CHILD, "All time")], "all_lessons": get(PVS_SESSIONS, "All time"),
+        "years": years,
+    }
+
+
+def pvs_from_months(months):
+    """Primary Virtual School figures from the older Pencil Spaces month table (lesson minutes, counted once a lesson)."""
+    as_of = max(r["Data as of"] for r in months.values())[:10]
+    pt = dt.date.fromisoformat(as_of)
+    sy = dt.date(pt.year if pt.month >= 9 else pt.year - 1, 9, 1)
+    sy_months = [k for k in sorted(months) if month_start(k) >= sy]
+    years = {}
+    for k, r in months.items():
+        y = years.setdefault(int(k[:4]), {"pvs_minutes": 0, "pvs_lessons": 0})
+        y["pvs_minutes"] += int(r["Minutes"]); y["pvs_lessons"] += int(r["Sessions"])
+    return {
+        "basis": "lesson", "as_of": as_of, "records_began": min(months),
+        "sy_minutes": sum(int(months[k]["Minutes"]) for k in sy_months),
+        "sy_lessons": sum(int(months[k]["Sessions"]) for k in sy_months),
+        "sy_attendances": None,
+        "by_month": [{"label": label(month_start(k)), "value": int(months[k]["Minutes"])} for k in sy_months],
+        "all_minutes": sum(int(r["Minutes"]) for r in months.values()),
+        "all_lessons": sum(int(r["Sessions"]) for r in months.values()),
+        "years": years,
+    }
+
+
+def secondary_block(path):
+    """Secondary provision counts, kept by hand from the tutor invoices (data/secondary.json). Counts only."""
+    src = load_json(path, None)
+    if not isinstance(src, dict) or not isinstance(src.get("providers"), list):
+        return None
+    out = []
+    for p in src["providers"]:
+        if not isinstance(p, dict) or p.get("approved") is not True:
+            continue
+        item = {"name": clean_text(p.get("name"), "provider name", 60), "what": clean_text(p.get("what"), "provider description")}
+        for k in ("young_people", "lessons_delivered"):
+            if k in p:
+                if not isinstance(p[k], int) or p[k] < 0:
+                    die("secondary file: %s must be a whole number" % k)
+                item[k] = small(p[k])
+        if clean_logo(p.get("logo")): item["logo"] = clean_logo(p.get("logo"))
+        if clean_link(p.get("url")): item["url"] = clean_link(p.get("url"))
+        out.append(item)
+    if not out:
+        return None
+    return {"period_label": clean_text(src.get("period_label"), "period label", 40), "as_of": str(src.get("as_of", ""))[:10], "providers": out}
+
+
+def referrals_block(path, vals):
+    """Partners we celebrate are chosen by hand (data/partners.json); the feed only adds a count where it is 5 or more."""
+    listed = load_json(path, [])
+    if not isinstance(listed, list):
+        die("partners file must be a list")
+    partners = []
+    for p in listed:
+        if not isinstance(p, dict) or p.get("approved") is not True:
+            continue
+        name = clean_text(p.get("name"), "partner name", 80)
+        v = vals.get((PARTNER_PREFIX + str(p.get("feed_name") or name), "All time"))
+        item = {"name": name, "value": v if (v is not None and v >= 5) else None}
+        if clean_logo(p.get("logo")): item["logo"] = clean_logo(p.get("logo"))
+        if clean_link(p.get("url")): item["url"] = clean_link(p.get("url"))
+        partners.append(item)
+    routes = [{"label": m[len(ROUTE_PREFIX):], "value": small(v)} for (m, p), v in vals.items()
+              if m.startswith(ROUTE_PREFIX) and p == "All time" and m[len(ROUTE_PREFIX):].strip()]
+    routes.sort(key=lambda r: -(r["value"] or 0))
+    if not partners and not routes:
+        return None
+    return {"partners": partners, "routes": routes}
+
+
 def cmd_public(a):
     rows = read_csv(a.fabbie)
     if not rows or list(rows[0].keys()) != FEED_COLS:
         die("Fabbie feed has unexpected columns: %s" % (list(rows[0].keys()) if rows else "empty"))
-    if not 20 <= len(rows) <= 1500:
-        die("Fabbie feed has %d rows (expected 20 to 1,500)" % len(rows))
+    if not 20 <= len(rows) <= 2500:
+        die("Fabbie feed has %d rows (expected 20 to 2,500)" % len(rows))
     vals = {}
     for r in rows:
         try:
@@ -169,34 +327,70 @@ def cmd_public(a):
     for _ in range(12):
         last12.insert(0, d)
         d = month_start((d - dt.timedelta(days=1)).strftime("%Y-%m"))
-    small = lambda v: None if 0 < v < 5 else v
     series = lambda m: [{"label": label(x), "value": small(g(m, "Month " + label(x)))} for x in last12]
     since = "Since " + label(last12[0])
+    sy = dt.date(today.year if today.month >= 9 else today.year - 1, 9, 1)
 
-    months = load_months(a.pencil_months)
-    if not months:
-        die("Pencil Spaces month table is empty")
-    pvs_as_of = max(r["Data as of"] for r in months.values())[:10]
-    pt = dt.date.fromisoformat(pvs_as_of)
-    sy = dt.date(pt.year if pt.month >= 9 else pt.year - 1, 9, 1)
-    sy_months = [k for k in sorted(months) if month_start(k) >= sy]
-    pvs_min = sum(int(months[k]["Minutes"]) for k in sy_months)
-    pvs_ses = sum(int(months[k]["Sessions"]) for k in sy_months)
-    first_pvs = min(months)
-    fmt = lambda s: "%d %s %d" % (int(s[8:10]), ["January", "February", "March", "April", "May", "June", "July", "August",
-                                                  "September", "October", "November", "December"][int(s[5:7]) - 1], int(s[:4]))
+    # Primary Virtual School: the lesson records in the Fabbie feed when it has them, else the older month table
+    pvs = pvs_from_feed(vals, beacon_as_of, sy)
+    if pvs is None:
+        months = load_months(a.pencil_months) if a.pencil_months else {}
+        if not months:
+            die("no Primary Virtual School figures: the Fabbie feed has none and the Pencil Spaces month table is empty")
+        pvs = pvs_from_months(months)
+    pvs_as_of = pvs["as_of"]
+
+    # one block for each calendar year the feed holds, plus any older year kept from the file that is live now
+    def year_block(y):
+        p = "Calendar year %d" % y
+        b = {"year": y}
+        for key, m in (("children_supported", "Children supported"), ("children_registered", "Children and young people registered"),
+                       ("education_children", "Education: children supported"), ("gifts_sent", "Gifts and items sent")):
+            if (m, p) in vals:
+                b[key] = small(vals[(m, p)])
+        if len(b) == 1:
+            return None
+        b.update(pvs["years"].get(y, {}))
+        return b
+
+    years = {}
+    for old in (load_json(a.previous, {}) or {}).get("years", []) if a.previous else []:
+        if isinstance(old, dict) and isinstance(old.get("year"), int) and FIRST_YEAR <= old["year"] < today.year:
+            years[old["year"]] = {k: old[k] for k in ("year", "children_supported", "children_registered", "education_children",
+                                                       "gifts_sent", "pvs_minutes", "pvs_lessons") if k in old}
+    for y in (today.year - 1, today.year):
+        if y < FIRST_YEAR:
+            continue
+        b = year_block(y)
+        if b:
+            years[y] = b   # a year still in the feed is refreshed, so late entries are picked up
+
+    regions = [{"label": m[len(REGION_PREFIX):], "value": round5(v)} for (m, p), v in vals.items()
+               if m.startswith(REGION_PREFIX) and p == "All time" and m[len(REGION_PREFIX):].strip()
+               and not m[len(REGION_PREFIX):].lower().startswith("no uk postcode")]
+    regions.sort(key=lambda r: (-(r["value"] or 0), r["label"]))
+
     feed = {
-        "schema": 2, "draft": True,
-        "draft_note": "These are real figures: Beacon on %s and Pencil Spaces to %s. They are not signed off yet." % (fmt(beacon_as_of), fmt(pvs_as_of)),
+        "schema": 3, "draft": True,
+        "draft_note": "These are real figures: Beacon on %s and Primary Virtual School to %s. They are not signed off yet." % (long_date(beacon_as_of), long_date(pvs_as_of)),
         "as_of": beacon_as_of, "pvs_as_of": pvs_as_of,
         "school_year_label": "%d/%s" % (sy.year, str(sy.year + 1)[2:]),
+        "school_year_start": "%s %d" % (LONG_MONTHS[sy.month - 1], sy.year),
         "headline": {
             "children_supported_now": g("Children supported", "Last 7 days"),
             "education_children_now": g("Education: children supported", "Last 7 days"),
-            "pvs_minutes_school_year": pvs_min,
+            "pvs_minutes_school_year": pvs["sy_minutes"],
             "ff_siblings_now": g("Freddie's Friends siblings registered (total)", "Right now"),
             "children_supported_ever": g("Children supported", "All time"),
         },
+        "all_time": {
+            "children_supported": g("Children supported", "All time"),
+            "children_registered": g("Children and young people registered", "All time"),
+            "education_children": g("Education: children supported", "All time"),
+            "gifts_sent": g("Gifts and items sent", "All time"),
+            "pvs_minutes": pvs["all_minutes"], "pvs_lessons": pvs["all_lessons"],
+        },
+        "years": [years[y] for y in sorted(years)],
         "registrations_by_month": series("Children and young people registered"),
         "education": {
             "children_past_12_months": g("Education: children supported", since),
@@ -204,20 +398,32 @@ def cmd_public(a):
             "children_by_month": series("Education: children supported"),
         },
         "pvs": {
-            "lessons_school_year": pvs_ses, "wellbeing_min_share": 0.3333,
-            "minutes_by_month": [{"label": label(month_start(k)), "value": int(months[k]["Minutes"])} for k in sy_months],
-            "minutes_since_records_began": sum(int(r["Minutes"]) for r in months.values()),
-            "records_began": first_pvs,
+            "basis": pvs["basis"], "lessons_school_year": pvs["sy_lessons"], "attendances_school_year": pvs["sy_attendances"],
+            "wellbeing_min_share": 0.3333, "minutes_by_month": pvs["by_month"],
+            "minutes_since_records_began": pvs["all_minutes"], "records_began": pvs["records_began"],
         },
         "freddies_friends": {
             "gifts_past_12_months": g("Freddie's Friends gifts and vouchers sent", since),
             "gifts_by_month": series("Freddie's Friends gifts and vouchers sent"),
         },
-        "links": {"register": a.register or "", "refer": a.refer or ""},
+        "links": {"register": a.register or REGISTER_FORM, "refer": a.refer or REFER_FORM},
     }
-    json.dump(feed, open(a.out, "w", encoding="utf-8"), indent=2)
+    sec = secondary_block(a.secondary)
+    if sec:
+        feed["secondary"] = sec
+    if regions:
+        feed["regions"] = regions
+    ref = referrals_block(a.partners, vals)
+    if ref:
+        feed["referrals"] = ref
+    if (FUND_RAISED, "All time") in vals:
+        cy = "Calendar year %d" % today.year
+        feed["fundraising"] = {"year": today.year, "raised_all_time": vals[(FUND_RAISED, "All time")],
+                               "raised_year": vals.get((FUND_RAISED, cy)), "donations_year": vals.get((FUND_GIFTS, cy))}
+    json.dump(feed, open(a.out, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
     open(a.out, "a", encoding="utf-8").write("\n")
-    print(json.dumps({"as_of": beacon_as_of, "pvs_as_of": pvs_as_of, "headline": feed["headline"]}))
+    print(json.dumps({"as_of": beacon_as_of, "pvs_as_of": pvs_as_of, "pvs_basis": pvs["basis"], "headline": feed["headline"],
+                      "years": [y["year"] for y in feed["years"]], "sections": [k for k in ("secondary", "regions", "referrals", "fundraising") if k in feed]}))
 
 
 def load_stories(path):
@@ -245,8 +451,8 @@ def cmd_partner(a):
     rows = read_csv(a.fabbie)
     if not rows or list(rows[0].keys()) != FEED_COLS:
         die("Fabbie feed has unexpected columns: %s" % (list(rows[0].keys()) if rows else "empty"))
-    if not 20 <= len(rows) <= 1500:
-        die("Fabbie feed has %d rows (expected 20 to 1,500)" % len(rows))
+    if not 20 <= len(rows) <= 2500:
+        die("Fabbie feed has %d rows (expected 20 to 2,500)" % len(rows))
     vals = {}
     for r in rows:
         try:
@@ -311,9 +517,12 @@ def main():
     f.add_argument("--out", required=True)
     u = sub.add_parser("public")
     u.add_argument("--fabbie", required=True)
-    u.add_argument("--pencil-months", required=True)
-    u.add_argument("--register")
-    u.add_argument("--refer")
+    u.add_argument("--pencil-months", help="older Pencil Spaces month table; only used when the Fabbie feed has no Primary Virtual School lines")
+    u.add_argument("--register", help="link for the Register a child button (default: the family registration form)")
+    u.add_argument("--refer", help="link for the Refer a family button (default: the professional referral form)")
+    u.add_argument("--secondary", help="hand-kept secondary provision counts (data/secondary.json)")
+    u.add_argument("--partners", help="hand-kept list of partners to celebrate (data/partners.json)")
+    u.add_argument("--previous", help="the public file that is live now, so finished years are never lost")
     u.add_argument("--out", required=True)
     t = sub.add_parser("partner")
     t.add_argument("--fabbie", required=True)

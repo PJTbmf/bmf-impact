@@ -4,12 +4,12 @@
     "launched": "November 2026",
     "workshops": 2,
     "as_of": "2026-12-04",
-    "source": "Patrick, 4 Dec 2026: one hospital visited, two workshops (day clinic and inpatients). Beacon holds the day as one Event, so the workshop count is kept here until each workshop is logged."
+    "source": "BMF team, 4 Dec 2026: one hospital visited, two workshops (day clinic and inpatients). Beacon holds the day as one Event, so the workshop count is kept here until each workshop is logged."
   },
   "fox_in_the_spot": {
     "approved": true,
     "note": "Our first foxes are on their way to children and their schools.",
     "as_of": "2026-12-04",
-    "source": "Patrick, 4 Dec 2026: we have started to despatch Fox in the Spot teddies. Shown only until Beacon has foxes marked as dispatched."
+    "source": "BMF team, 4 Dec 2026: the first foxes are being sent out. Shown only until Beacon has foxes marked as dispatched."
   }
 }

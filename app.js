@@ -461,6 +461,22 @@
   }
 
   // partners who refer families to us: chosen by hand, with a number only when it is 5 or more
+  // Approved quotes from families and partners, by section. Nothing is shown until the figures file has some.
+  function setUpQuotes(feed) {
+    all('[data-quotes]').forEach(function (host) {
+      var list = pick(feed, 'quotes.' + host.getAttribute('data-quotes'));
+      list = Array.isArray(list) ? list.filter(function (q) { return q && typeof q.quote === 'string' && q.quote; }) : [];
+      host.textContent = '';
+      host.hidden = !list.length;
+      list.forEach(function (q) {
+        var fig = el('figure', 'quote');
+        fig.appendChild(el('blockquote', 'quote__words', q.quote));
+        if (typeof q.by === 'string' && q.by) fig.appendChild(el('figcaption', 'quote__by', q.by));
+        host.appendChild(fig);
+      });
+    });
+  }
+
   function setUpPartners(feed) {
     var host = document.querySelector('[data-partners]');
     var list = pick(feed, 'referrals.partners');
@@ -478,7 +494,14 @@
         if (url) { card.href = url; card.target = '_top'; card.rel = 'noopener'; }
         card.appendChild(partnerMark(p.name, p.logo));
         if (typeof p.note === 'string' && p.note) card.appendChild(el('span', 'partner__note', p.note));
-        if (isNumber(p.value) && p.value >= SMALL) card.appendChild(el('span', 'partner__n', nf.format(p.value) + ' children and young people referred'));
+        if (isNumber(p.value) && p.value >= SMALL) {
+          // the count is shown as large as the other figures on the page
+          var count = el('span', 'partner__n');
+          count.appendChild(el('strong', 'partner__big', nf.format(p.value)));
+          count.appendChild(el('span', 'partner__unit', 'children and young people referred'));
+          card.appendChild(count);
+          card.className += ' partner--count';
+        }
         grid.appendChild(card);
       });
       host.appendChild(grid);
@@ -574,6 +597,7 @@
     setUpMarks();
     setUpProviders(feed);
     setUpPartners(feed);
+    setUpQuotes(feed);
     setUpMap(feed);
     setUpButtons(feed);
     postHeight();

@@ -1,15 +1,15 @@
 {
   "schema": 3,
   "draft": true,
-  "draft_note": "These are real figures: Beacon on 4 December 2026 and Primary Virtual School to 4 December 2026. They are not signed off yet.",
-  "as_of": "2026-12-04",
-  "pvs_as_of": "2026-12-04",
+  "draft_note": "These are real figures: Beacon on 7 December 2026 and Primary Virtual School to 7 December 2026. They are not signed off yet.",
+  "as_of": "2026-12-07",
+  "pvs_as_of": "2026-12-07",
   "school_year_label": "2026/27",
   "school_year_start": "September 2026",
   "headline": {
-    "children_supported_now": 202,
+    "children_supported_now": 203,
     "education_children_now": 66,
-    "pvs_minutes_school_year": 7764,
+    "pvs_minutes_school_year": 7983,
     "ff_siblings_now": 134,
     "children_supported_ever": 231
   },
@@ -17,21 +17,21 @@
     "children_supported": 231,
     "children_registered": 355,
     "education_children": 91,
-    "gifts_sent": 134,
-    "pvs_minutes": 17079,
-    "pvs_lessons": 338,
-    "mmf_boxes": 43
+    "gifts_sent": 136,
+    "pvs_minutes": 17298,
+    "pvs_lessons": 342,
+    "mmf_boxes": 45
   },
   "years": [
     {
       "year": 2026,
-      "children_supported": 224,
+      "children_supported": 225,
       "children_registered": 206,
       "education_children": 88,
-      "gifts_sent": 83,
-      "pvs_minutes": 17079,
-      "pvs_lessons": 338,
-      "mmf_boxes": 43
+      "gifts_sent": 85,
+      "pvs_minutes": 17298,
+      "pvs_lessons": 342,
+      "mmf_boxes": 45
     }
   ],
   "registrations_by_month": [
@@ -140,8 +140,8 @@
   },
   "pvs": {
     "basis": "child",
-    "lessons_school_year": 158,
-    "attendances_school_year": 196,
+    "lessons_school_year": 162,
+    "attendances_school_year": 201,
     "wellbeing_min_share": 0.3333,
     "minutes_by_month": [
       {
@@ -158,10 +158,10 @@
       },
       {
         "label": "Dec 2026",
-        "value": 696
+        "value": 914
       }
     ],
-    "minutes_since_records_began": 17079,
+    "minutes_since_records_began": 17298,
     "records_began": "2026-02"
   },
   "freddies_friends": {
@@ -326,7 +326,7 @@
     "partner_counts": true
   },
   "make_more_fab": {
-    "boxes": 43,
+    "boxes": 45,
     "places": 1,
     "event_days": 1,
     "workshops": 2,

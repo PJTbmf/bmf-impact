@@ -335,5 +335,21 @@
   "fox_in_the_spot": {
     "children": 6,
     "note": "Our first foxes are on their way to children and their schools."
+  },
+  "quotes": {
+    "make_more_fab": [
+      {
+        "quote": "It was fun and definitely helped my child by distracting her from being nil by mouth.",
+        "by": "A parent, at our first hospital day"
+      },
+      {
+        "quote": "The best bit was learning the white crayon art trick.",
+        "by": "A young person aged 12 or over"
+      },
+      {
+        "quote": "I enjoyed my time very much!",
+        "by": "A child aged 8 to 11"
+      }
+    ]
   }
 }

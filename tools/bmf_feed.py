@@ -330,7 +330,7 @@ QUOTE_SECTIONS = ("education", "virtual_school", "secondary", "freddies_friends"
 
 def quotes_block(path):
     """Words from families and partners, kept by hand in data/quotes.json: a list of
-    {"section": ..., "quote": ..., "by": ..., "approved": true}. Only approved ones are published, at most two a section,
+    {"section": ..., "quote": ..., "by": ..., "approved": true}. Only approved ones are published, at most three a section,
     and only the words and who said them (never a name: "A parent", "A child aged 8 to 11", "A hospital play team")."""
     if not path:
         import os
@@ -343,7 +343,7 @@ def quotes_block(path):
         words = clean_text(x.get("quote"), "quote", 240)
         if not words:
             continue
-        if len(out.setdefault(x["section"], [])) < 2:
+        if len(out.setdefault(x["section"], [])) < 3:
             out[x["section"]].append({"quote": words, "by": clean_text(x.get("by"), "who said the quote", 60)})
     return out
 

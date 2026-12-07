@@ -17,6 +17,7 @@ Rules
   - A finished calendar year is carried forward from the live file, so it is never lost.
   - Make More FAB and Fox in the Spot come from the feed. The few facts Beacon does not hold yet (for example the number of
     workshops on a hospital day) are kept by hand in data/services.json and only used when marked approved.
+  - Words from families and partners come from data/quotes.json, only when marked approved, and never with a name.
 """
 import argparse, csv, datetime as dt, io, json, re, sys
 
@@ -324,6 +325,29 @@ def services_extra(path):
     return src if isinstance(src, dict) else {}
 
 
+QUOTE_SECTIONS = ("education", "virtual_school", "secondary", "freddies_friends", "make_more_fab", "fox_in_the_spot", "partners")
+
+
+def quotes_block(path):
+    """Words from families and partners, kept by hand in data/quotes.json: a list of
+    {"section": ..., "quote": ..., "by": ..., "approved": true}. Only approved ones are published, at most two a section,
+    and only the words and who said them (never a name: "A parent", "A child aged 8 to 11", "A hospital play team")."""
+    if not path:
+        import os
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "quotes.json")
+    items = load_json(path, [])
+    out = {}
+    for x in items if isinstance(items, list) else []:
+        if not isinstance(x, dict) or x.get("approved") is not True or x.get("section") not in QUOTE_SECTIONS:
+            continue
+        words = clean_text(x.get("quote"), "quote", 240)
+        if not words:
+            continue
+        if len(out.setdefault(x["section"], [])) < 2:
+            out[x["section"]].append({"quote": words, "by": clean_text(x.get("by"), "who said the quote", 60)})
+    return out
+
+
 def make_more_fab_block(vals, extra):
     """Boxes given out and places reached (Log of items sent) and event days (Events). Boxes go to children whose names
     we do not take, so this is kept apart from the children we have supported."""
@@ -493,6 +517,9 @@ def cmd_public(a):
     fox = fox_in_the_spot_block(vals, extra)
     if fox:
         feed["fox_in_the_spot"] = fox
+    quotes = quotes_block(a.quotes)
+    if quotes:
+        feed["quotes"] = quotes
     if (FUND_RAISED, "All time") in vals:
         cy = "Calendar year %d" % today.year
         feed["fundraising"] = {"year": today.year, "raised_all_time": vals[(FUND_RAISED, "All time")],
@@ -601,6 +628,7 @@ def main():
     u.add_argument("--partners", help="hand-kept list of partners to celebrate (data/partners.json)")
     u.add_argument("--previous", help="the public file that is live now, so finished years are never lost")
     u.add_argument("--services", help="hand-kept facts for services (default: data/services.json in this repo)")
+    u.add_argument("--quotes", help="hand-kept, approved words from families and partners (default: data/quotes.json in this repo)")
     u.add_argument("--out", required=True)
     t = sub.add_parser("partner")
     t.add_argument("--fabbie", required=True)

@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "draft": true,
-  "draft_note": "These are real figures from BeMoreFab's records on 7 December 2026. They are not signed off yet.",
+  "draft_note": "These are real figures from BeMoreFab's records on 11 December 2026. They are not signed off yet.",
   "partner": "Thrive",
-  "as_of": "2026-12-07",
+  "as_of": "2026-12-11",
   "pledge": {
     "value": 5000,
     "gifts_goal": 100
@@ -26,7 +26,7 @@
   ],
   "regions": null,
   "programme": {
-    "siblings_in_freddies_friends": 134,
+    "siblings_in_freddies_friends": 135,
     "launched": "2025-03"
   },
   "stories": []

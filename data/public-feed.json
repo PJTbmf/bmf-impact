@@ -1,22 +1,22 @@
 {
   "schema": 3,
   "draft": true,
-  "draft_note": "These are real figures: Beacon on 11 December 2026 and Primary Virtual School to 11 December 2026. They are not signed off yet.",
-  "as_of": "2026-12-11",
-  "pvs_as_of": "2026-12-11",
+  "draft_note": "These are real figures: Beacon on 14 December 2026 and Primary Virtual School to 14 December 2026. They are not signed off yet.",
+  "as_of": "2026-12-14",
+  "pvs_as_of": "2026-12-14",
   "school_year_label": "2026/27",
   "school_year_start": "September 2026",
   "headline": {
-    "children_supported_now": 212,
-    "education_children_now": 74,
+    "children_supported_now": 215,
+    "education_children_now": 76,
     "pvs_minutes_school_year": 8732,
-    "ff_siblings_now": 135,
-    "children_supported_ever": 241
+    "ff_siblings_now": 136,
+    "children_supported_ever": 244
   },
   "all_time": {
-    "children_supported": 241,
-    "children_registered": 366,
-    "education_children": 100,
+    "children_supported": 244,
+    "children_registered": 370,
+    "education_children": 102,
     "gifts_sent": 147,
     "pvs_minutes": 18048,
     "pvs_lessons": 354,
@@ -25,9 +25,9 @@
   "years": [
     {
       "year": 2026,
-      "children_supported": 235,
-      "children_registered": 217,
-      "education_children": 97,
+      "children_supported": 238,
+      "children_registered": 221,
+      "education_children": 99,
       "gifts_sent": 96,
       "pvs_minutes": 18048,
       "pvs_lessons": 354,
@@ -81,12 +81,12 @@
     },
     {
       "label": "Dec 2026",
-      "value": 14
+      "value": 18
     }
   ],
   "education": {
-    "children_past_12_months": 97,
-    "journeys_started_past_12_months": 93,
+    "children_past_12_months": 99,
+    "journeys_started_past_12_months": 95,
     "children_by_month": [
       {
         "label": "Jan 2026",
@@ -134,7 +134,7 @@
       },
       {
         "label": "Dec 2026",
-        "value": 75
+        "value": 77
       }
     ]
   },
@@ -316,7 +316,7 @@
     "routes": [
       {
         "label": "Self-referral",
-        "value": 95
+        "value": 99
       },
       {
         "label": "Professional referral",

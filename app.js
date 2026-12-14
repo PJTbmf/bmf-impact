@@ -42,7 +42,12 @@
   function longDate(iso) {
     var d = new Date(iso + 'T12:00:00');
     if (isNaN(d)) return '';
-    return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(d);
+    // brand style: month, day, year ("December 14, 2026")
+    return new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'long', year: 'numeric' }).format(d);
+  }
+  function monthDay(iso) {
+    var d = new Date(iso + 'T12:00:00');
+    return isNaN(d) ? '' : new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'long' }).format(d);
   }
 
   // ---------- headline figures ----------
@@ -131,11 +136,11 @@
     for (var t = 0; t <= scale.max + 1e-9; t += scale.step) ticks.push(t);
 
     var m = { t: 26 * k, r: 14 * k, b: 30 * k, l: Math.max(26, tick(scale.max).length * 7.6 + 12) * k };
-    var plotH = 200 * k, H = m.t + plotH + m.b;
+    var plotH = Math.min(250 * k, Math.max(200 * k, width * 0.16)), H = m.t + plotH + m.b;
     var plotW = width - m.l - m.r;
     var n = items.length;
     var band = plotW / n;
-    var bw = Math.max(4, Math.min(24 * k, band - 2));
+    var bw = Math.max(4, Math.min(40 * k, band * 0.58, band - 2));
     var y = function (v) { return m.t + plotH - (v / scale.max) * plotH; };
 
     var root = svg('svg', { width: width, height: H, viewBox: '0 0 ' + width + ' ' + H, role: 'img', tabindex: '0' });
@@ -286,10 +291,45 @@
     return details;
   }
 
+  var MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function longMonth(label) {
+    var m = /^([A-Z][a-z]{2}) (\d{4})$/.exec(label || '');
+    if (!m) return label;
+    for (var i = 0; i < 12; i++) if (MONTHS_LONG[i].slice(0, 3) === m[1]) return MONTHS_LONG[i];
+    return label;
+  }
+
+  // "From 15 in January to 77 in December": shown when the latest month is at least half as big again as the first
+  function growthLine(items) {
+    var shown = items.filter(function (it) { return isNumber(it.value) && it.value >= SMALL; });
+    if (shown.length < 3) return '';
+    var a = shown[0], b = shown[shown.length - 1];
+    if (b !== items[items.length - 1]) return ''; // only when the latest month is shown
+    if (b.value < a.value * 1.5) return '';
+    var times = b.value / a.value;
+    var how = times >= 2 ? (times >= 3 ? Math.floor(times) + ' times as many' : 'more than double') : 'up by ' + Math.round((times - 1) * 100) + '%';
+    return 'From ' + nf.format(a.value) + ' in ' + longMonth(a.label) + ' to ' + nf.format(b.value) + ' in ' + longMonth(b.label) + ': ' + how + '.';
+  }
+
+  // monthly counts turned into a running total, starting from the all-time figure less the months shown
+  function runningTotal(items, total) {
+    if (!isNumber(total)) return null;
+    var sum = 0, ok = true;
+    items.forEach(function (it) { if (isNumber(it.value)) sum += it.value; else ok = false; });
+    if (!ok) return null; // a hidden month would make the running total wrong
+    var run = total - sum;
+    return items.map(function (it) { run += it.value; return { label: it.label, value: run }; });
+  }
+
   function setUpColumns(feed) {
     all('[data-columns]').forEach(function (host) {
       var items = pick(feed, host.getAttribute('data-columns'));
       if (!Array.isArray(items) || !items.length) { host.textContent = ''; return; }
+      // data-scale="60" shows minutes as hours
+      var scale = +host.getAttribute('data-scale') || 1;
+      var scaled = function (list) { return scale === 1 ? list : list.map(function (it) { return { label: it.label, value: isNumber(it.value) ? Math.round(it.value / scale) : it.value }; }); };
+      var raw = items;
+      items = scaled(raw);
       var heading = host.parentNode.querySelector('h3');
       var opts = {
         unit: host.getAttribute('data-unit') || '',
@@ -297,11 +337,54 @@
         peakOnly: host.hasAttribute('data-peak'),
         title: heading ? heading.textContent : ''
       };
+      var views = [{ name: host.getAttribute('data-view-name') || 'Each month', items: items, opts: opts }];
+      var totalPath = host.getAttribute('data-running');
+      if (totalPath) {
+        var run = runningTotal(raw, pick(feed, totalPath));
+        if (run) run = scaled(run);
+        if (run) {
+          var before = run[0].value - items[0].value;
+          var yr = (/\d{4}$/.exec(raw[0].label || '') || [''])[0];
+          views.push({ name: 'Running total', items: run, opts: { unit: opts.unit + ' in total', isCount: opts.isCount, title: opts.title + ' (running total)' },
+            note: 'The total at the end of each month' + (before > 0 ? ', counting the ' + nf.format(before) + ' from before ' + (yr ? 'January ' + yr : 'the first month') : '') + '.' });
+        }
+      }
       var canvas = el('div', 'chart__canvas');
       host.textContent = '';
+      var current = 0;
+      if (views.length > 1) {
+        var bar = el('div', 'chart__switch');
+        bar.setAttribute('role', 'group');
+        bar.setAttribute('aria-label', 'Show');
+        views.forEach(function (v, i) {
+          var b = el('button', 'chart__btn', v.name);
+          b.type = 'button';
+          b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+          b.addEventListener('click', function () {
+            current = i; lastWidth = 0;
+            all('.chart__btn', bar).forEach(function (x, j) { x.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+            render(); swapTable();
+          });
+          bar.appendChild(b);
+        });
+        host.appendChild(bar);
+      }
       host.appendChild(canvas);
       canvas.style.position = 'relative';
-      host.parentNode.insertBefore(tableView(items, opts), host.nextSibling);
+      var growthAt = (host.hasAttribute('data-growth') || views.length > 1) ? el('p', 'chart__growth') : null;
+      var table = null;
+      function swapTable() {
+        if (table) table.parentNode.removeChild(table);
+        table = tableView(views[current].items, views[current].opts);
+        host.parentNode.insertBefore(table, host.nextSibling);
+        if (growthAt) {
+          var g = views[current].note || (current === 0 && host.hasAttribute('data-growth') ? growthLine(views[0].items) : '');
+          growthAt.textContent = g;
+          growthAt.hidden = !g;
+          host.parentNode.insertBefore(growthAt, host);
+        }
+      }
+      swapTable();
 
       var lastWidth = 0, queued = false;
       function render() {
@@ -309,7 +392,7 @@
         var w = Math.floor(canvas.clientWidth);
         if (!w || w === lastWidth) return;
         lastWidth = w;
-        drawColumns(canvas, items, opts);
+        drawColumns(canvas, views[current].items, views[current].opts);
         postHeight();
       }
       render();
@@ -412,8 +495,8 @@
     var thisYear = +(feed.as_of || '').slice(0, 4);
     var past = el('div', 'years__past'), now = el('div', 'years__now');
     years.sort(function (a, b) { return b.year - a.year; }).forEach(function (y) {
-      if (y.year === thisYear) now.appendChild(yearCard(y.year + ' so far', '1 January to ' + longDate(feed.as_of), y, 'yr--now'));
-      else past.appendChild(yearCard(y.year + ' in review', '1 January to 31 December ' + y.year, y, 'yr--done'));
+      if (y.year === thisYear) now.appendChild(yearCard(y.year + ' so far', 'January 1 to ' + longDate(feed.as_of), y, 'yr--now'));
+      else past.appendChild(yearCard(y.year + ' in review', 'January 1 to December 31, ' + y.year, y, 'yr--done'));
     });
     past.appendChild(yearCard('Since our records began', 'Every year added together', feed.all_time, 'yr--all'));
     host.textContent = '';

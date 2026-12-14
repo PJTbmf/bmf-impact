@@ -157,6 +157,8 @@ PVS_CHILD = PVS + "child-minutes of teaching"   # Power BI v10 onwards: each chi
 PVS_SESSIONS = PVS + "sessions with a child"
 PVS_ATTEND = PVS + "child attendances"
 REGION_PREFIX = "Children supported, by UK region: "   # Power BI v11 onwards
+AGE_PREFIX = "Children supported, by age: "           # diagnosed children, age today (Beacon Case field Child's age)
+SIB_AGE_PREFIX = "Siblings supported, by age: "        # Freddie's Friends brothers and sisters
 ROUTE_PREFIX = "Referrals, by route: "                 # Power BI v11 onwards
 PARTNER_PREFIX = "Referrals, from partner: "           # Power BI v11 onwards
 FUND_RAISED = "Fundraising: raised online"             # Power BI v11 onwards
@@ -348,6 +350,35 @@ def quotes_block(path):
     return out
 
 
+
+def ages_block(vals):
+    """Ages today of the children we have supported, one bar per year of age. Counts 1-4 become null ("fewer than 5")."""
+    def read(prefix):
+        got, missing = {}, 0
+        for (m, p), v in vals.items():
+            if not m.startswith(prefix) or p != "All time":
+                continue
+            lab = m[len(prefix):].strip()
+            if lab.isdigit() and 0 <= int(lab) <= 25:
+                got[int(lab)] = got.get(int(lab), 0) + int(v)
+            elif lab.lower() == "not recorded":
+                missing += int(v)
+        return got, missing
+    kids, kids_missing = read(AGE_PREFIX)
+    sibs, sibs_missing = read(SIB_AGE_PREFIX)
+    if sum(kids.values()) < 20:
+        return None   # too few ages recorded to show a fair picture
+    def bars(d):
+        seen = [a for a, v in d.items() if v > 0]
+        lo, hi = min(seen), max(seen)
+        return [{"label": "Under 1" if a == 0 else "Aged %d" % a, "value": small(d.get(a, 0))} for a in range(lo, hi + 1)]
+    out = {"children": bars(kids), "children_recorded": sum(kids.values()), "children_not_recorded": small(kids_missing)}
+    sib_total = sum(sibs.values())
+    out["siblings_recorded"] = sib_total
+    if sib_total and any(v >= 5 for v in sibs.values()):
+        out["siblings"] = bars(sibs)
+    return out
+
 def make_more_fab_block(vals, extra):
     """Boxes given out and places reached (Log of items sent) and event days (Events). Boxes go to children whose names
     we do not take, so this is kept apart from the children we have supported."""
@@ -505,6 +536,9 @@ def cmd_public(a):
         feed["secondary"] = sec
     if regions:
         feed["regions"] = regions
+    ages = ages_block(vals)
+    if ages:
+        feed["ages"] = ages
     ref = referrals_block(a.partners, vals)
     if ref:
         feed["referrals"] = ref
@@ -527,7 +561,7 @@ def cmd_public(a):
     json.dump(feed, open(a.out, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
     open(a.out, "a", encoding="utf-8").write("\n")
     print(json.dumps({"as_of": beacon_as_of, "pvs_as_of": pvs_as_of, "pvs_basis": pvs["basis"], "headline": feed["headline"],
-                      "years": [y["year"] for y in feed["years"]], "sections": [k for k in ("secondary", "regions", "referrals", "make_more_fab", "fox_in_the_spot", "fundraising") if k in feed]}))
+                      "years": [y["year"] for y in feed["years"]], "sections": [k for k in ("secondary", "regions", "ages", "referrals", "make_more_fab", "fox_in_the_spot", "fundraising") if k in feed]}))
 
 
 def load_stories(path):

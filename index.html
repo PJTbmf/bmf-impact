@@ -250,6 +250,24 @@
     </div>
   </section>
 
+  <section class="service" id="ages" data-needs="ages.children">
+    <div class="wrap service__grid">
+      <div class="story">
+        <h2>The ages of the children we support</h2>
+        <p>We support children and young people of every age, from babies to young adults. These are their ages today.</p>
+        <p class="poster__note">From the date of birth on <span data-figure="ages.children_recorded">&nbsp;</span> children's records. Brothers and sisters in Freddie's Friends are not included here. Where an age has fewer than 5 children it shows as &lt;5, or as a small ring on a narrow screen.</p>
+      </div>
+      <div class="plot">
+        <h3>Children and young people we have supported, by age today</h3>
+        <div class="chart" data-columns="ages.children" data-unit="children and young people" data-count="true" data-peak></div>
+      </div>
+      <div class="plot" data-needs="ages.siblings">
+        <h3>Brothers and sisters in Freddie's Friends, by age today</h3>
+        <div class="chart" data-columns="ages.siblings" data-unit="brothers and sisters" data-count="true" data-peak></div>
+      </div>
+    </div>
+  </section>
+
   <section class="next" id="what-changes">
     <div class="wrap">
       <div class="next__box">
@@ -271,6 +289,7 @@
         <div data-needs="secondary.providers"><dt>Secondary learning</dt><dd>Young people whose places or lessons we funded with our partners, counted from our tutor invoices. Where a partner runs an open online school that can be joined live or watched back, we count places, not attendance.</dd></div>
         <div><dt>Freddie's Friends</dt><dd>Brothers and sisters of a child with cancer who are part of Freddie's Friends today.</dd></div>
         <div data-needs="make_more_fab"><dt>Make More FAB</dt><dd>Creative boxes given out at our hospital days, the places we have visited and the workshops we ran there. We do not take these children's names, so they are not counted among the children we have supported.</dd></div>
+        <div data-needs="ages.children"><dt>Ages</dt><dd>Each child's age today in whole years, worked out from the date of birth on their record. Brothers and sisters are shown on their own. Any age with fewer than 5 children shows as fewer than 5.</dd></div>
         <div data-needs="fox_in_the_spot"><dt>Fox in the Spot</dt><dd>Children with a Fox in the Spot journey on our records, past or present.</dd></div>
         <div><dt>Privacy</dt><dd>These are totals only. Nothing here can identify a child or a family. Any count under 5 is hidden.</dd></div>
         <div><dt>How often it updates</dt><dd>From BeMoreFab's own records. Last updated <span data-date>today</span>.</dd></div>
@@ -297,6 +316,6 @@
   <p>BeMoreFab Children's Cancer Charity. Numbers last updated <span data-date>today</span>.</p>
 </footer>
 
-<script src="app.js?v=10" defer></script>
+<script src="app.js?v=11" defer></script>
 </body>
 </html>

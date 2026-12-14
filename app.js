@@ -116,6 +116,7 @@
     var unit = opts.unit || '';
     var isCount = !!opts.isCount;
     var title = opts.title || '';
+    var peakOnly = !!opts.peakOnly;
     var width = Math.max(260, Math.floor(host.clientWidth));
     // everything in the chart grows with the page's text size (bigger on wide screens)
     var k = (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16) / 16;
@@ -140,7 +141,8 @@
     var root = svg('svg', { width: width, height: H, viewBox: '0 0 ' + width + ' ' + H, role: 'img', tabindex: '0' });
     var last = n - 1;
     var summary = title + '. ' + n + ' bars.';
-    if (n && values[last] !== null) summary += ' Latest, ' + items[last].label + ': ' + nf.format(values[last]) + ' ' + unit + '.';
+    if (peakOnly) { var pk = values.indexOf(top); if (pk >= 0 && top > 0) summary += ' Most often, ' + items[pk].label + ': ' + nf.format(top) + ' ' + unit + '.'; }
+    else if (n && values[last] !== null) summary += ' Latest, ' + items[last].label + ': ' + nf.format(values[last]) + ' ' + unit + '.';
     summary += ' Use the left and right arrow keys to read each value, or open the table below.';
     root.setAttribute('aria-label', summary);
 
@@ -172,9 +174,14 @@
       var v = values[i];
       var bar = null;
       if (v === null) {
-        var s = svg('text', { 'class': 'c-small', x: cx, y: m.t + plotH - 6 * k, 'text-anchor': 'middle' });
-        s.textContent = '<5';
-        root.appendChild(s);
+        if (band < 22 * k) {
+          // too narrow for "<5": a small ring, explained by the note under the chart and in the table
+          root.appendChild(svg('circle', { 'class': 'c-small-dot', cx: cx, cy: m.t + plotH - 6 * k, r: 3 * k }));
+        } else {
+          var s = svg('text', { 'class': 'c-small', x: cx, y: m.t + plotH - 6 * k, 'text-anchor': 'middle' });
+          s.textContent = '<5';
+          root.appendChild(s);
+        }
       } else if (v > 0) {
         var h = Math.max(1, m.t + plotH - y(v));
         bar = svg('path', { 'class': 'c-bar', d: topRounded(cx - bw / 2, m.t + plotH - h, bw, h, 4 * k) });
@@ -190,9 +197,10 @@
       tx.textContent = nf.format(values[i]);
       root.appendChild(tx);
     }
-    label(last);
+    if (peakOnly) { label(peak); }
+    else label(last);
     var room = (nf.format(top).length * 8 + 8) * k;
-    if (peak !== last && values[peak] !== values[last] && (last - peak) * band > room) label(peak);
+    if (!peakOnly && peak !== last && values[peak] !== values[last] && (last - peak) * band > room) label(peak);
 
     // hit areas: the whole slot, top to bottom, so nobody has to land on a thin bar
     items.forEach(function (it, i) {
@@ -251,6 +259,8 @@
 
   // "Dec 2025" -> "Dec" on the axis; the year stays in the tooltip and the table
   function shortLabel(label) {
+    if (label === 'Under 1') return '<1';
+    if (/^Aged \d+$/.test(label)) return label.slice(5);
     var mth = /^([A-Z][a-z]{2}) \d{4}$/.exec(label);
     return mth ? mth[1] : label.replace(/ so far$/, '');
   }
@@ -284,6 +294,7 @@
       var opts = {
         unit: host.getAttribute('data-unit') || '',
         isCount: host.getAttribute('data-count') === 'true',
+        peakOnly: host.hasAttribute('data-peak'),
         title: heading ? heading.textContent : ''
       };
       var canvas = el('div', 'chart__canvas');

@@ -278,3 +278,4 @@ a { color: inherit; text-underline-offset: .18em; }
 .quote__words::before { content: '\201C'; }
 .quote__words::after { content: '\201D'; }
 .quote__by { margin-top: .45rem; font-size: var(--t-small); font-weight: 700; }
+.chart .c-small-dot { fill: none; stroke: var(--ink-soft); stroke-width: 1.5; }

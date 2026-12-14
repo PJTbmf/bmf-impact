@@ -173,7 +173,8 @@ LOGO_PATH = re.compile(r"^assets/partner-[a-z0-9-]+\.(png|svg|webp)$")
 
 
 def long_date(s):
-    return "%d %s %d" % (int(s[8:10]), LONG_MONTHS[int(s[5:7]) - 1], int(s[:4]))
+    """Brand style: month, day, year ("December 14, 2026")."""
+    return "%s %d, %d" % (LONG_MONTHS[int(s[5:7]) - 1], int(s[8:10]), int(s[:4]))
 
 
 def small(v):

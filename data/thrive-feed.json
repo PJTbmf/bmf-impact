@@ -9,9 +9,9 @@
     "gifts_goal": 100
   },
   "totals": {
-    "gifts_sent": 9,
-    "value_sent": 403,
-    "children_reached": 9,
+    "gifts_sent": 10,
+    "value_sent": 453,
+    "children_reached": 10,
     "gifts_waiting": null
   },
   "by_month": [
@@ -26,7 +26,7 @@
   ],
   "regions": null,
   "programme": {
-    "siblings_in_freddies_friends": 136,
+    "siblings_in_freddies_friends": 137,
     "launched": "2025-03"
   },
   "stories": []

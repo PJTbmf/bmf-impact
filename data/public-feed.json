@@ -1,36 +1,36 @@
 {
   "schema": 3,
   "draft": true,
-  "draft_note": "These are real figures: Beacon on 14 December 2026 and Primary Virtual School to 14 December 2026. They are not signed off yet.",
+  "draft_note": "These are real figures: Beacon on December 14, 2026 and Primary Virtual School to December 14, 2026. They are not signed off yet.",
   "as_of": "2026-12-14",
   "pvs_as_of": "2026-12-14",
   "school_year_label": "2026/27",
   "school_year_start": "September 2026",
   "headline": {
-    "children_supported_now": 215,
-    "education_children_now": 76,
-    "pvs_minutes_school_year": 8732,
-    "ff_siblings_now": 136,
-    "children_supported_ever": 244
+    "children_supported_now": 217,
+    "education_children_now": 77,
+    "pvs_minutes_school_year": 8950,
+    "ff_siblings_now": 137,
+    "children_supported_ever": 246
   },
   "all_time": {
-    "children_supported": 244,
-    "children_registered": 370,
-    "education_children": 102,
-    "gifts_sent": 147,
-    "pvs_minutes": 18048,
-    "pvs_lessons": 354,
+    "children_supported": 246,
+    "children_registered": 373,
+    "education_children": 103,
+    "gifts_sent": 148,
+    "pvs_minutes": 18265,
+    "pvs_lessons": 358,
     "mmf_boxes": 45
   },
   "years": [
     {
       "year": 2026,
-      "children_supported": 238,
-      "children_registered": 221,
-      "education_children": 99,
-      "gifts_sent": 96,
-      "pvs_minutes": 18048,
-      "pvs_lessons": 354,
+      "children_supported": 240,
+      "children_registered": 224,
+      "education_children": 100,
+      "gifts_sent": 97,
+      "pvs_minutes": 18265,
+      "pvs_lessons": 358,
       "mmf_boxes": 45
     }
   ],
@@ -81,12 +81,12 @@
     },
     {
       "label": "Dec 2026",
-      "value": 18
+      "value": 21
     }
   ],
   "education": {
-    "children_past_12_months": 99,
-    "journeys_started_past_12_months": 95,
+    "children_past_12_months": 100,
+    "journeys_started_past_12_months": 96,
     "children_by_month": [
       {
         "label": "Jan 2026",
@@ -134,14 +134,14 @@
       },
       {
         "label": "Dec 2026",
-        "value": 77
+        "value": 78
       }
     ]
   },
   "pvs": {
     "basis": "child",
-    "lessons_school_year": 174,
-    "attendances_school_year": 219,
+    "lessons_school_year": 178,
+    "attendances_school_year": 224,
     "wellbeing_min_share": 0.3333,
     "minutes_by_month": [
       {
@@ -158,14 +158,14 @@
       },
       {
         "label": "Dec 2026",
-        "value": 1664
+        "value": 1881
       }
     ],
-    "minutes_since_records_began": 18048,
+    "minutes_since_records_began": 18265,
     "records_began": "2026-02"
   },
   "freddies_friends": {
-    "gifts_past_12_months": 82,
+    "gifts_past_12_months": 83,
     "gifts_by_month": [
       {
         "label": "Jan 2026",
@@ -213,7 +213,7 @@
       },
       {
         "label": "Dec 2026",
-        "value": null
+        "value": 5
       }
     ]
   },
@@ -288,6 +288,93 @@
       "value": null
     }
   ],
+  "ages": {
+    "children": [
+      {
+        "label": "Under 1",
+        "value": null
+      },
+      {
+        "label": "Aged 1",
+        "value": null
+      },
+      {
+        "label": "Aged 2",
+        "value": 0
+      },
+      {
+        "label": "Aged 3",
+        "value": null
+      },
+      {
+        "label": "Aged 4",
+        "value": 0
+      },
+      {
+        "label": "Aged 5",
+        "value": null
+      },
+      {
+        "label": "Aged 6",
+        "value": 7
+      },
+      {
+        "label": "Aged 7",
+        "value": 10
+      },
+      {
+        "label": "Aged 8",
+        "value": 8
+      },
+      {
+        "label": "Aged 9",
+        "value": 10
+      },
+      {
+        "label": "Aged 10",
+        "value": 6
+      },
+      {
+        "label": "Aged 11",
+        "value": null
+      },
+      {
+        "label": "Aged 12",
+        "value": 6
+      },
+      {
+        "label": "Aged 13",
+        "value": 5
+      },
+      {
+        "label": "Aged 14",
+        "value": 9
+      },
+      {
+        "label": "Aged 15",
+        "value": 11
+      },
+      {
+        "label": "Aged 16",
+        "value": 14
+      },
+      {
+        "label": "Aged 17",
+        "value": null
+      },
+      {
+        "label": "Aged 18",
+        "value": null
+      },
+      {
+        "label": "Aged 19",
+        "value": null
+      }
+    ],
+    "children_recorded": 105,
+    "children_not_recorded": null,
+    "siblings_recorded": 24
+  },
   "referrals": {
     "partners": [
       {
@@ -316,7 +403,7 @@
     "routes": [
       {
         "label": "Self-referral",
-        "value": 99
+        "value": 102
       },
       {
         "label": "Professional referral",

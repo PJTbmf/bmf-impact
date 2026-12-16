@@ -1,37 +1,37 @@
 {
   "schema": 3,
   "draft": true,
-  "draft_note": "These are real figures: Beacon on December 14, 2026 and Primary Virtual School to December 14, 2026. They are not signed off yet.",
-  "as_of": "2026-12-14",
-  "pvs_as_of": "2026-12-14",
+  "draft_note": "These are real figures: Beacon on December 15, 2026 and Primary Virtual School to December 15, 2026. They are not signed off yet.",
+  "as_of": "2026-12-15",
+  "pvs_as_of": "2026-12-15",
   "school_year_label": "2026/27",
   "school_year_start": "September 2026",
   "headline": {
     "children_supported_now": 217,
     "education_children_now": 77,
-    "pvs_minutes_school_year": 8950,
+    "pvs_minutes_school_year": 9125,
     "ff_siblings_now": 137,
-    "children_supported_ever": 246
+    "children_supported_ever": 247
   },
   "all_time": {
-    "children_supported": 246,
-    "children_registered": 373,
-    "education_children": 103,
-    "gifts_sent": 148,
-    "pvs_minutes": 18265,
-    "pvs_lessons": 358,
-    "mmf_boxes": 45
+    "children_supported": 247,
+    "children_registered": 374,
+    "education_children": 104,
+    "gifts_sent": 164,
+    "pvs_minutes": 18440,
+    "pvs_lessons": 363,
+    "mmf_boxes": 61
   },
   "years": [
     {
       "year": 2026,
-      "children_supported": 240,
-      "children_registered": 224,
-      "education_children": 100,
-      "gifts_sent": 97,
-      "pvs_minutes": 18265,
-      "pvs_lessons": 358,
-      "mmf_boxes": 45
+      "children_supported": 241,
+      "children_registered": 225,
+      "education_children": 101,
+      "gifts_sent": 113,
+      "pvs_minutes": 18440,
+      "pvs_lessons": 363,
+      "mmf_boxes": 61
     }
   ],
   "registrations_by_month": [
@@ -81,12 +81,12 @@
     },
     {
       "label": "Dec 2026",
-      "value": 21
+      "value": 22
     }
   ],
   "education": {
-    "children_past_12_months": 100,
-    "journeys_started_past_12_months": 96,
+    "children_past_12_months": 101,
+    "journeys_started_past_12_months": 97,
     "children_by_month": [
       {
         "label": "Jan 2026",
@@ -134,14 +134,14 @@
       },
       {
         "label": "Dec 2026",
-        "value": 78
+        "value": 79
       }
     ]
   },
   "pvs": {
     "basis": "child",
-    "lessons_school_year": 178,
-    "attendances_school_year": 224,
+    "lessons_school_year": 183,
+    "attendances_school_year": 230,
     "wellbeing_min_share": 0.3333,
     "minutes_by_month": [
       {
@@ -158,10 +158,10 @@
       },
       {
         "label": "Dec 2026",
-        "value": 1881
+        "value": 2056
       }
     ],
-    "minutes_since_records_began": 18265,
+    "minutes_since_records_began": 18440,
     "records_began": "2026-02"
   },
   "freddies_friends": {
@@ -371,7 +371,7 @@
         "value": null
       }
     ],
-    "children_recorded": 105,
+    "children_recorded": 106,
     "children_not_recorded": null,
     "siblings_recorded": 24
   },
@@ -380,7 +380,7 @@
       {
         "name": "Young Lives vs Cancer",
         "kind": "refers",
-        "value": 14,
+        "value": 15,
         "logo": "assets/partner-young-lives-vs-cancer.png",
         "url": "https://www.younglivesvscancer.org.uk/"
       },
@@ -407,13 +407,13 @@
       },
       {
         "label": "Professional referral",
-        "value": 34
+        "value": 35
       }
     ],
     "partner_counts": true
   },
   "make_more_fab": {
-    "boxes": 45,
+    "boxes": 61,
     "places": 1,
     "event_days": 1,
     "workshops": 2,

@@ -1,15 +1,15 @@
 {
   "schema": 3,
   "draft": true,
-  "draft_note": "These are real figures: Beacon on December 15, 2026 and Primary Virtual School to December 15, 2026. They are not signed off yet.",
-  "as_of": "2026-12-15",
-  "pvs_as_of": "2026-12-15",
+  "draft_note": "These are real figures: Beacon on December 16, 2026 and Primary Virtual School to December 16, 2026. They are not signed off yet.",
+  "as_of": "2026-12-16",
+  "pvs_as_of": "2026-12-16",
   "school_year_label": "2026/27",
   "school_year_start": "September 2026",
   "headline": {
     "children_supported_now": 217,
     "education_children_now": 77,
-    "pvs_minutes_school_year": 9125,
+    "pvs_minutes_school_year": 9239,
     "ff_siblings_now": 137,
     "children_supported_ever": 247
   },
@@ -18,8 +18,8 @@
     "children_registered": 374,
     "education_children": 104,
     "gifts_sent": 164,
-    "pvs_minutes": 18440,
-    "pvs_lessons": 363,
+    "pvs_minutes": 18555,
+    "pvs_lessons": 365,
     "mmf_boxes": 61
   },
   "years": [
@@ -29,8 +29,8 @@
       "children_registered": 225,
       "education_children": 101,
       "gifts_sent": 113,
-      "pvs_minutes": 18440,
-      "pvs_lessons": 363,
+      "pvs_minutes": 18555,
+      "pvs_lessons": 365,
       "mmf_boxes": 61
     }
   ],
@@ -140,8 +140,8 @@
   },
   "pvs": {
     "basis": "child",
-    "lessons_school_year": 183,
-    "attendances_school_year": 230,
+    "lessons_school_year": 185,
+    "attendances_school_year": 233,
     "wellbeing_min_share": 0.3333,
     "minutes_by_month": [
       {
@@ -158,10 +158,10 @@
       },
       {
         "label": "Dec 2026",
-        "value": 2056
+        "value": 2171
       }
     ],
-    "minutes_since_records_began": 18440,
+    "minutes_since_records_began": 18555,
     "records_began": "2026-02"
   },
   "freddies_friends": {

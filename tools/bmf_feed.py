@@ -7,6 +7,7 @@ Commands
   public        Build data/public-feed.json for the impact dashboards from the Fabbie feed CSV
                 (and, until the feed carries Primary Virtual School lines, the Pencil Spaces month table).
   partner       Build a partner's page file (for example data/thrive-feed.json) from the Fabbie feed CSV.
+                Partner pages show Freddie's Friends figures in full, and each gift as girl/boy, age, UK region and month.
 
 Rules
   - Only totals. The script refuses any input with columns it does not expect.
@@ -585,8 +586,53 @@ def load_stories(path):
     return out
 
 
+UK_REGIONS = ("East Midlands", "East of England", "London", "North East", "North West", "Northern Ireland", "Scotland",
+              "South East", "South West", "Wales", "West Midlands", "Yorkshire and the Humber", "Channel Islands and Isle of Man")
+GIFT_LINE = re.compile(r"^(?P<p>.+) gift: (?P<n>\d{1,4}) \| (?P<month>\d{4}-\d{2}|) \| (?P<gender>[^|]*) \| (?P<age>[^|]*) \| (?P<region>[^|]*)$")
+
+
+def gender_word(x):
+    x = (x or "").strip().lower()
+    if x in ("female", "girl", "f"):
+        return "girl"
+    if x in ("male", "boy", "m"):
+        return "boy"
+    return "child"      # anything else, or not recorded, is shown as "a child"
+
+
+def partner_gifts(rows, P):
+    """One line per gift a partner funded (Power BI v12 onwards):
+       Metric "<Partner> gift: 0001 | 2026-11 | Female | 11 | West Midlands", Period "All time", Value 1.
+       Only these five things are kept: order, month sent, girl/boy, age today and UK region. Nothing else is accepted."""
+    gifts = []
+    for r in rows:
+        m = GIFT_LINE.match(r["Metric"])
+        if not m or m.group("p") != P:
+            continue
+        if r["Period"] != "All time":
+            die("gift line with an unexpected period: %r" % r["Period"])
+        age = m.group("age").strip()
+        if age and not age.lower().startswith("not"):
+            if not age.isdigit() or not 0 <= int(age) <= 25:
+                die("gift line with an unexpected age: %r" % age)
+            age = int(age)
+        else:
+            age = None
+        region = m.group("region").strip()
+        if region not in UK_REGIONS:
+            if region and not region.lower().startswith("no uk postcode"):
+                die("gift line with an unknown UK region: %r" % region)
+            region = None
+        gifts.append((int(m.group("n")), {"month": m.group("month") or None, "gender": gender_word(m.group("gender")),
+                                          "age": age, "region": region}))
+    gifts.sort(key=lambda t: t[0])
+    return [g for _, g in gifts]
+
+
 def cmd_partner(a):
-    """Totals for one funding partner, from the "<Partner>: ..." lines of the Fabbie feed (Power BI v9 onwards)."""
+    """A funding partner's page, from the "<Partner>: ..." and "<Partner> gift: ..." lines of the Fabbie feed.
+    Freddie's Friends figures on a partner page are shown in full: Patrick decided (Dec 2026) that the under-5 rule
+    does not apply here. Each gift carries only girl/boy, age today, UK region and month sent."""
     rows = read_csv(a.fabbie)
     if not rows or list(rows[0].keys()) != FEED_COLS:
         die("Fabbie feed has unexpected columns: %s" % (list(rows[0].keys()) if rows else "empty"))
@@ -606,7 +652,6 @@ def cmd_partner(a):
             die("Fabbie feed is missing %s / %s (is the Power BI file version 9 or later?)" % (m, p))
         return vals[(m, p)]
 
-    small = lambda v: None if 0 < v < 5 else v
     today = dt.date.fromisoformat(as_of)
     months, d = [], dt.date(today.year, today.month, 1)
     for _ in range(24):
@@ -615,30 +660,35 @@ def cmd_partner(a):
     series = [(x, g(P + ": gifts sent", "Month " + label(x))) for x in months]
     while len(series) > 1 and series[0][1] == 0:      # start at the first month with a gift
         series.pop(0)
-    prefix = P + ": children who received a gift, by UK region: "
-    regions = sorted(((m[len(prefix):], v) for (m, p), v in vals.items() if m.startswith(prefix) and p == "All time"), key=lambda t: -t[1])
-    regions = [{"label": n, "value": v} for n, v in regions if v >= 5 and not n.lower().startswith("no uk postcode")]
-    fmt = lambda s: "%d %s %d" % (int(s[8:10]), ["January", "February", "March", "April", "May", "June", "July", "August",
-                                                  "September", "October", "November", "December"][int(s[5:7]) - 1], int(s[:4]))
+    gifts = partner_gifts(rows, P)
+    sent = g(P + ": gifts sent", "All time")
+    if gifts and len(gifts) != sent:
+        print("NOTE: %d gift lines but %d gifts sent; the extra boxes show no label" % (len(gifts), sent), file=sys.stderr)
+    reached = sorted({x["region"] for x in gifts if x["region"]})
+    if not gifts:   # before Power BI v12: fall back to the region totals, any count above 0
+        prefix = P + ": children who received a gift, by UK region: "
+        reached = sorted(m[len(prefix):] for (m, p), v in vals.items()
+                         if m.startswith(prefix) and p == "All time" and v > 0 and m[len(prefix):] in UK_REGIONS)
     feed = {
-        "schema": 1, "draft": not a.live,
-        "draft_note": "These are real figures from BeMoreFab's records on %s. They are not signed off yet." % fmt(as_of),
+        "schema": 2, "draft": not a.live,
+        "draft_note": "These are real figures from BeMoreFab's records on %s. They are not signed off yet." % long_date(as_of),
         "partner": P, "as_of": as_of,
         "pledge": {"value": a.pledge, "gifts_goal": a.gifts_goal},
         "totals": {
-            "gifts_sent": small(g(P + ": gifts sent", "All time")),
+            "gifts_sent": sent,
             "value_sent": g(P + ": value of gifts and postage sent", "All time"),
-            "children_reached": small(g(P + ": children who received a gift", "All time")),
-            "gifts_waiting": small(g(P + ": gifts waiting to be sent", "Right now")),
+            "children_reached": g(P + ": children who received a gift", "All time"),
+            "gifts_waiting": g(P + ": gifts waiting to be sent", "Right now"),
         },
-        "by_month": [{"label": label(x), "value": small(v)} for x, v in series],
-        "regions": regions or None,
+        "by_month": [{"label": label(x), "value": v} for x, v in series],
+        "gifts": gifts,
+        "regions_reached": reached,
         "programme": {"siblings_in_freddies_friends": g("Freddie's Friends siblings registered (total)", "Right now"), "launched": "2025-03"},
         "stories": load_stories(a.stories),
     }
     json.dump(feed, open(a.out, "w", encoding="utf-8"), indent=2)
     open(a.out, "a", encoding="utf-8").write("\n")
-    print(json.dumps({"as_of": as_of, "totals": feed["totals"], "regions_shown": len(regions)}))
+    print(json.dumps({"as_of": as_of, "totals": feed["totals"], "gifts_labelled": len(gifts), "regions_reached": reached}))
 
 
 def main():

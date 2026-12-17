@@ -11,7 +11,7 @@
 <link rel="preload" href="../fonts/aleo-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/canda.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/jua.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fox.css?v=2">
+<link rel="stylesheet" href="fox.css?v=3">
 </head>
 <body>
 <!-- A gentle wobble for chart bars, so they look drawn by hand like everything else in Fab's world -->
@@ -86,6 +86,7 @@
       <article class="stop">
         <div class="stop__who stop__who--pair"><img class="kid" src="art/fliss.webp" alt="Fliss" width="300" height="422"><img class="tot" src="art/flash.webp" alt="Flash" width="240" height="336"></div>
         <div class="plaque tile">
+          <img class="stop__badge" src="../assets/ff-logo.svg" alt="" width="320" height="320">
           <h2 class="plaque__name">Freddie's Friends</h2>
           <p class="stop__lead">Right now</p>
           <p class="tile__figure" data-figure="headline.ff_siblings_now">&nbsp;</p>
@@ -219,9 +220,11 @@
   </section>
 
   <section class="meadow grain" id="freddies-friends">
+    <div class="ff-rainbow" role="presentation"></div>
     <div class="path path--top" role="presentation"></div>
     <div class="wrap room__grid">
-      <div class="room__head">
+      <div class="room__head ff-head">
+        <a class="ff-badge-link" href="https://bemorefab.co.uk/our-services/freddies-friends-sibling-awards/" target="_top"><img class="ff-badge" src="../assets/ff-logo.svg" alt="Freddie's Friends: read about it on our website" width="320" height="320"></a>
         <h2 class="plaque plaque--title">Freddie's Friends</h2>
         <p class="room__story">Cancer changes life for brothers and sisters too. Freddie's Friends is for them: a gift chosen for each child, and treats through the year.</p>
       </div>
@@ -232,7 +235,10 @@
           <div class="plaque note"><dt data-figure="freddies_friends.gifts_past_12_months">&nbsp;</dt><dd>gifts and treats sent in the past 12 months</dd></div>
         </dl>
       </div>
-      <div class="room__who room__who--pair room__who--sibs"><img class="kid" src="art/fliss.webp" alt="Fliss" width="300" height="422"><img class="tot" src="art/flash.webp" alt="Flash" width="240" height="336"></div>
+      <div class="ff-freddie">
+        <p class="ff-bubble">We see you, we celebrate you and we think you're awesome!</p>
+        <img src="art/freddie.svg" alt="Freddie, from Freddie's Friends" width="172" height="571">
+      </div>
       <div class="room__main">
         <div class="poster poster--b">
           <h3>Gifts and treats sent each month</h3>

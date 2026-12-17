@@ -10,7 +10,7 @@
 <link rel="icon" href="data:,">
 <link rel="preload" href="fonts/aleo-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/canda.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the numbers</a>
@@ -53,7 +53,8 @@
       <p class="tile__unit"><span data-basis="lesson">of live lessons</span><span data-basis="child">of live teaching</span> (<span data-figure="computed.pvs_time_long">&nbsp;</span>)</p>
       <a class="tile__link" href="#virtual-school">See the Virtual School</a>
     </article>
-    <article class="tile tile--ink">
+    <article class="tile tile--ink tile--ff">
+      <img class="tile__badge" src="assets/ff-logo.svg" alt="" width="320" height="320">
       <h2 class="tile__name">Freddie's Friends</h2>
       <p class="tile__lead">Right now</p>
       <p class="tile__figure" data-figure="headline.ff_siblings_now">&nbsp;</p>
@@ -174,10 +175,17 @@
 
   <section class="service" id="freddies-friends">
     <div class="wrap service__grid">
-      <div class="story story--ink">
-        <h2>Freddie's Friends</h2>
+      <div class="story story--ink story--ff">
+        <div class="ff-head">
+          <a href="https://bemorefab.co.uk/our-services/freddies-friends-sibling-awards/" target="_top"><img class="ff-badge" src="assets/ff-logo.svg" alt="Freddie's Friends: read about it on our website" width="320" height="320"></a>
+          <h2>Freddie's Friends</h2>
+        </div>
         <p>Cancer changes life for brothers and sisters too. Freddie's Friends is for them: a gift chosen for each child, and treats through the year.</p>
         <p class="story__now">Right now <strong data-figure="headline.ff_siblings_now">&nbsp;</strong> brothers and sisters are part of Freddie's Friends.</p>
+        <div class="ff-freddie">
+          <img src="fox/art/freddie.svg" alt="Freddie, from Freddie's Friends" width="172" height="571">
+          <p class="ff-bubble">We see you, we celebrate you and we think you're awesome!</p>
+        </div>
       </div>
       <div class="plot">
         <h3>Gifts and treats sent each month</h3>

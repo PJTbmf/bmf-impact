@@ -279,3 +279,15 @@ a { color: inherit; text-underline-offset: .18em; }
 .quote__words::after { content: '\201D'; }
 .quote__by { margin-top: .45rem; font-size: var(--t-small); font-weight: 700; }
 .chart .c-small-dot { fill: none; stroke: var(--ink-soft); stroke-width: 1.5; }
+
+/* ---------- Freddie's Friends: badge, rainbow edge and Freddie (BeMoreFab's own artwork) ---------- */
+.tile--ff { position: relative; }
+.tile__badge { position: absolute; right: .8rem; top: .8rem; width: 3.6rem; height: auto; aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--cream); }
+.story--ff { border-top: 12px solid; border-image: linear-gradient(to right, #FE4D02 0 25%, #EF8247 25% 50%, #FF9416 50% 75%, #F0B913 75%) 1; border-radius: 0 0 14px 14px; }
+.story--ff .ff-head { display: flex; align-items: center; gap: 1rem; margin-bottom: .9rem; }
+.story--ff .ff-head h2 { margin: 0; }
+.ff-badge { width: 4.75rem; height: auto; aspect-ratio: 1; flex: none; object-fit: contain; border-radius: 50%; border: 2px solid var(--cream); }
+.ff-freddie { display: grid; grid-template-columns: 4.25rem minmax(0, 1fr); gap: .9rem; align-items: center; margin-top: 1.2rem; }
+.ff-freddie img { width: 4.25rem; height: auto; align-self: center; background: #FFFDF7; border-radius: 10px; padding: .3rem .4rem; }
+.ff-bubble { background: #FFFDF7; color: var(--ink); border-radius: 16px; padding: .7rem .9rem; font-weight: 700; line-height: 1.35; position: relative; }
+.ff-bubble::before { content: ''; position: absolute; left: -.5rem; top: 45%; border: .5rem solid transparent; border-left: 0; border-right-color: #FFFDF7; }

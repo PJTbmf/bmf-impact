@@ -510,3 +510,27 @@ h3 { font-weight: 700; font-size: 1.1rem; line-height: 1.3; margin-bottom: .85re
   .room__who--pair img.kid { width: 60%; }
   .room__who--pair img.tot { width: 46%; }
 }
+
+/* ---------- Freddie's Friends: its own badge, rainbow and Freddie ----------
+   The roundel (assets/ff-logo.svg) and Freddie (art/freddie.svg) are BeMoreFab's own Freddie's Friends artwork,
+   cut from the logo and the Freddie's Friends certificate. The rainbow stripe uses the roundel's four colours. */
+:root { --ff-red: #FE4D02; --ff-orange: #EF8247; --ff-amber: #FF9416; --ff-gold: #F0B913; }
+.ff-rainbow { height: 10px; background: linear-gradient(to bottom, var(--ff-red) 0 25%, var(--ff-orange) 25% 50%, var(--ff-amber) 50% 75%, var(--ff-gold) 75%); border-top: var(--line) solid var(--ink); border-bottom: var(--line) solid var(--ink); position: relative; z-index: 2; }
+.ff-head { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.2rem; }
+.ff-badge { width: clamp(4.5rem, 3.2rem + 3.5vw, 6.5rem); flex: none; border-radius: 50%; border: var(--line) solid var(--ink); background: #000; transform: rotate(-4deg); }
+a.ff-badge-link { display: inline-block; border-radius: 50%; }
+.ff-freddie { grid-area: who; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-self: center; gap: .3rem; }
+.ff-freddie img { width: clamp(5rem, 3.5rem + 4vw, 7.5rem); }
+.ff-bubble { position: relative; isolation: isolate; font-family: var(--headline); font-size: clamp(1rem, .9rem + .4vw, 1.25rem); line-height: 1.25; text-align: center; padding: .7rem .9rem; max-width: 12rem; transform: rotate(-1.5deg); }
+.ff-bubble::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--white); border: var(--line) solid var(--ink); border-radius: 50% 46% 48% 44% / 42% 48% 44% 50%; filter: url(#wobble); }
+.ff-bubble::after { content: ''; position: absolute; left: 52%; bottom: -.85rem; width: 1.1rem; height: 1rem; background: var(--white); border-right: var(--line) solid var(--ink); border-bottom: var(--line) solid var(--ink); transform: skewX(-24deg) rotate(30deg); z-index: -1; }
+.stop__badge { position: absolute; right: -.7rem; top: -1.6rem; width: clamp(3.2rem, 2.6rem + 1.6vw, 4.2rem); z-index: 2; border-radius: 50%; border: 2.5px solid var(--ink); background: #000; transform: rotate(8deg); }
+@media (max-width: 72rem) { .ff-bubble { font-size: .95rem; padding: .55rem .6rem; } }
+@media (max-width: 40rem) {
+  #freddies-friends .room__grid { grid-template-areas: "who who" "head head" "side side" "main main"; }
+  .ff-freddie { grid-template-columns: 4.5rem minmax(0, 1fr); justify-items: start; align-items: center; column-gap: 1.1rem; }
+  .ff-freddie img { width: 4.5rem; grid-row: 1; grid-column: 1; }
+  .ff-bubble { grid-row: 1; grid-column: 2; max-width: 15rem; font-size: 1rem; }
+  .ff-bubble::before { border-radius: 26px 30px 24px 32px / 30px 24px 32px 26px; }
+  .ff-bubble::after { left: -.55rem; bottom: 42%; transform: skewY(-20deg) rotate(115deg); }
+}

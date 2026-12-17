@@ -74,3 +74,35 @@ a.thrive-plaque:hover::before { border-color: var(--thrive-green); }
 .story blockquote::before { content: '\201C'; } .story blockquote::after { content: '\201D'; }
 .story figcaption { font-weight: 700; font-size: var(--t-small); display: flex; align-items: center; gap: .5rem; }
 .story figcaption::before { content: ''; width: 1.1rem; height: 1rem; flex: none; background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 20C4.4 14.2 1.4 10.2 2.5 6.6 3.6 3 8.1 2.2 12 6.7c3.8-4.4 8.5-3.8 9.6-.1 1 3.6-2.2 7.7-9.6 13.4Z' fill='%231EE9B6' stroke='%232B1A12' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+
+/* ---------- each wrapped gift can be hovered, tapped or tabbed to ---------- */
+button.gift { padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; display: block; width: 100%; }
+button.gift:hover, button.gift.is-active { background: var(--amber); }
+button.gift:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.poster--b { position: relative; }
+.gift-tip { position: absolute; z-index: 5; min-width: 11rem; max-width: 16rem; display: flex; flex-direction: column; gap: .1rem; padding: .65rem .9rem .7rem; background: var(--white); border: var(--line) solid var(--ink); border-radius: 14px 18px 12px 20px / 16px 12px 20px 14px; font-size: var(--t-small); line-height: 1.35; pointer-events: none; box-shadow: 4px 4px 0 var(--thrive-green); }
+.gift-tip__n { font-family: var(--headline); font-weight: 400; font-size: 1.15rem; }
+.gift-tip__who { font-weight: 700; }
+.gift-tip__when { font-style: italic; }
+.gift-tip::after { content: ''; position: absolute; left: calc(50% - .5rem); bottom: -.6rem; width: 1rem; height: 1rem; background: var(--white); border-right: var(--line) solid var(--ink); border-bottom: var(--line) solid var(--ink); transform: rotate(45deg); }
+.gift-tip.is-below::after { bottom: auto; top: -.6rem; transform: rotate(-135deg); }
+.gift-list { margin-top: 1rem; font-size: var(--t-small); }
+.gift-list summary { cursor: pointer; font-weight: 700; min-height: 32px; }
+.gift-list ol { margin: .5rem 0 0; padding-left: 1.6rem; columns: 2 18rem; column-gap: 2rem; }
+.gift-list li { break-inside: avoid; margin-bottom: .2rem; }
+
+/* ---------- where the gifts have gone: regions coloured in, a Thrive ribbon on each ---------- */
+.giftmap { display: block; width: 100%; max-width: 24rem; margin: 0 auto; height: auto; filter: url(#wobble); }
+.giftmap__region { fill: var(--cream); stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; }
+.giftmap__region.is-on { fill: var(--orange); }
+.giftmap__box { fill: var(--amber); stroke: var(--ink); stroke-width: 2; }
+.giftmap__ribbon { fill: var(--thrive-green); stroke: var(--ink); stroke-width: 1.2; }
+.map-credit { font-size: .8rem; margin-top: .6rem; }
+.reached { list-style: none; padding: 0; margin: 1.2rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem .6rem; }
+.reached__item { background: var(--cream); border: 2.5px solid var(--ink); border-radius: 999px; padding: .2rem .9rem .25rem; font-weight: 700; font-size: var(--t-small); }
+.reached__item::before { content: ''; display: inline-block; width: .75rem; height: .75rem; margin-right: .45rem; background: var(--thrive-green); border: 2px solid var(--ink); border-radius: 2px; vertical-align: -.05rem; }
+.sky .ff-head h1 { margin: 0; }
+@media (forced-colors: active) { .giftmap { filter: none; } .giftmap__region.is-on { fill: Highlight; } }
+/* the map section: words on the left, the map on the right (not the three-part room layout) */
+#where .room__grid--two { grid-template-areas: none; grid-template-rows: auto; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+@media (max-width: 48rem) { #where .room__grid--two { grid-template-columns: minmax(0, 1fr); } }

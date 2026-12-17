@@ -1,36 +1,36 @@
 {
   "schema": 3,
   "draft": true,
-  "draft_note": "These are real figures: Beacon on December 16, 2026 and Primary Virtual School to December 16, 2026. They are not signed off yet.",
-  "as_of": "2026-12-16",
-  "pvs_as_of": "2026-12-16",
+  "draft_note": "These are real figures: Beacon on December 17, 2026 and Primary Virtual School to December 17, 2026. They are not signed off yet.",
+  "as_of": "2026-12-17",
+  "pvs_as_of": "2026-12-17",
   "school_year_label": "2026/27",
   "school_year_start": "September 2026",
   "headline": {
-    "children_supported_now": 217,
-    "education_children_now": 77,
-    "pvs_minutes_school_year": 9239,
-    "ff_siblings_now": 137,
-    "children_supported_ever": 247
+    "children_supported_now": 221,
+    "education_children_now": 80,
+    "pvs_minutes_school_year": 9448,
+    "ff_siblings_now": 138,
+    "children_supported_ever": 251
   },
   "all_time": {
-    "children_supported": 247,
-    "children_registered": 374,
-    "education_children": 104,
-    "gifts_sent": 164,
-    "pvs_minutes": 18555,
-    "pvs_lessons": 365,
+    "children_supported": 251,
+    "children_registered": 377,
+    "education_children": 107,
+    "gifts_sent": 166,
+    "pvs_minutes": 18763,
+    "pvs_lessons": 368,
     "mmf_boxes": 61
   },
   "years": [
     {
       "year": 2026,
-      "children_supported": 241,
-      "children_registered": 225,
-      "education_children": 101,
-      "gifts_sent": 113,
-      "pvs_minutes": 18555,
-      "pvs_lessons": 365,
+      "children_supported": 245,
+      "children_registered": 228,
+      "education_children": 104,
+      "gifts_sent": 115,
+      "pvs_minutes": 18763,
+      "pvs_lessons": 368,
       "mmf_boxes": 61
     }
   ],
@@ -81,12 +81,12 @@
     },
     {
       "label": "Dec 2026",
-      "value": 22
+      "value": 25
     }
   ],
   "education": {
-    "children_past_12_months": 101,
-    "journeys_started_past_12_months": 97,
+    "children_past_12_months": 104,
+    "journeys_started_past_12_months": 100,
     "children_by_month": [
       {
         "label": "Jan 2026",
@@ -126,22 +126,22 @@
       },
       {
         "label": "Oct 2026",
-        "value": 46
+        "value": 47
       },
       {
         "label": "Nov 2026",
-        "value": 65
+        "value": 67
       },
       {
         "label": "Dec 2026",
-        "value": 79
+        "value": 82
       }
     ]
   },
   "pvs": {
     "basis": "child",
-    "lessons_school_year": 185,
-    "attendances_school_year": 233,
+    "lessons_school_year": 188,
+    "attendances_school_year": 239,
     "wellbeing_min_share": 0.3333,
     "minutes_by_month": [
       {
@@ -158,14 +158,14 @@
       },
       {
         "label": "Dec 2026",
-        "value": 2171
+        "value": 2379
       }
     ],
-    "minutes_since_records_began": 18555,
+    "minutes_since_records_began": 18763,
     "records_began": "2026-02"
   },
   "freddies_friends": {
-    "gifts_past_12_months": 83,
+    "gifts_past_12_months": 85,
     "gifts_by_month": [
       {
         "label": "Jan 2026",
@@ -213,7 +213,7 @@
       },
       {
         "label": "Dec 2026",
-        "value": 5
+        "value": 7
       }
     ]
   },
@@ -352,11 +352,11 @@
       },
       {
         "label": "Aged 15",
-        "value": 11
+        "value": 12
       },
       {
         "label": "Aged 16",
-        "value": 14
+        "value": 15
       },
       {
         "label": "Aged 17",
@@ -371,16 +371,16 @@
         "value": null
       }
     ],
-    "children_recorded": 106,
+    "children_recorded": 109,
     "children_not_recorded": null,
-    "siblings_recorded": 24
+    "siblings_recorded": 25
   },
   "referrals": {
     "partners": [
       {
         "name": "Young Lives vs Cancer",
         "kind": "refers",
-        "value": 15,
+        "value": 16,
         "logo": "assets/partner-young-lives-vs-cancer.png",
         "url": "https://www.younglivesvscancer.org.uk/"
       },
@@ -403,11 +403,11 @@
     "routes": [
       {
         "label": "Self-referral",
-        "value": 102
+        "value": 104
       },
       {
         "label": "Professional referral",
-        "value": 35
+        "value": 36
       }
     ],
     "partner_counts": true

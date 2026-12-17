@@ -1,18 +1,18 @@
 {
-  "schema": 1,
+  "schema": 2,
   "draft": true,
-  "draft_note": "These are real figures from BeMoreFab's records on 16 December 2026. They are not signed off yet.",
+  "draft_note": "These are real figures from BeMoreFab's records on December 17, 2026. They are not signed off yet.",
   "partner": "Thrive",
-  "as_of": "2026-12-16",
+  "as_of": "2026-12-17",
   "pledge": {
     "value": 5000,
     "gifts_goal": 100
   },
   "totals": {
-    "gifts_sent": 10,
-    "value_sent": 453,
-    "children_reached": 10,
-    "gifts_waiting": null
+    "gifts_sent": 12,
+    "value_sent": 558,
+    "children_reached": 12,
+    "gifts_waiting": 3
   },
   "by_month": [
     {
@@ -21,12 +21,13 @@
     },
     {
       "label": "Dec 2026",
-      "value": null
+      "value": 6
     }
   ],
-  "regions": null,
+  "gifts": [],
+  "regions_reached": [],
   "programme": {
-    "siblings_in_freddies_friends": 137,
+    "siblings_in_freddies_friends": 138,
     "launched": "2025-03"
   },
   "stories": []

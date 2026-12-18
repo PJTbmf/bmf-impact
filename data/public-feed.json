@@ -1,36 +1,36 @@
 {
   "schema": 3,
   "draft": true,
-  "draft_note": "These are real figures: Beacon on December 17, 2026 and Primary Virtual School to December 17, 2026. They are not signed off yet.",
-  "as_of": "2026-12-17",
-  "pvs_as_of": "2026-12-17",
+  "draft_note": "These are real figures: Beacon on December 18, 2026 and Primary Virtual School to December 18, 2026. They are not signed off yet.",
+  "as_of": "2026-12-18",
+  "pvs_as_of": "2026-12-18",
   "school_year_label": "2026/27",
   "school_year_start": "September 2026",
   "headline": {
-    "children_supported_now": 221,
-    "education_children_now": 80,
-    "pvs_minutes_school_year": 9448,
+    "children_supported_now": 222,
+    "education_children_now": 81,
+    "pvs_minutes_school_year": 9505,
     "ff_siblings_now": 138,
-    "children_supported_ever": 251
+    "children_supported_ever": 252
   },
   "all_time": {
-    "children_supported": 251,
-    "children_registered": 377,
-    "education_children": 107,
+    "children_supported": 252,
+    "children_registered": 378,
+    "education_children": 108,
     "gifts_sent": 166,
-    "pvs_minutes": 18763,
-    "pvs_lessons": 368,
+    "pvs_minutes": 18820,
+    "pvs_lessons": 369,
     "mmf_boxes": 61
   },
   "years": [
     {
       "year": 2026,
-      "children_supported": 245,
-      "children_registered": 228,
-      "education_children": 104,
+      "children_supported": 246,
+      "children_registered": 229,
+      "education_children": 105,
       "gifts_sent": 115,
-      "pvs_minutes": 18763,
-      "pvs_lessons": 368,
+      "pvs_minutes": 18820,
+      "pvs_lessons": 369,
       "mmf_boxes": 61
     }
   ],
@@ -81,12 +81,12 @@
     },
     {
       "label": "Dec 2026",
-      "value": 25
+      "value": 26
     }
   ],
   "education": {
-    "children_past_12_months": 104,
-    "journeys_started_past_12_months": 100,
+    "children_past_12_months": 105,
+    "journeys_started_past_12_months": 101,
     "children_by_month": [
       {
         "label": "Jan 2026",
@@ -134,14 +134,14 @@
       },
       {
         "label": "Dec 2026",
-        "value": 82
+        "value": 83
       }
     ]
   },
   "pvs": {
     "basis": "child",
-    "lessons_school_year": 188,
-    "attendances_school_year": 239,
+    "lessons_school_year": 189,
+    "attendances_school_year": 241,
     "wellbeing_min_share": 0.3333,
     "minutes_by_month": [
       {
@@ -158,10 +158,10 @@
       },
       {
         "label": "Dec 2026",
-        "value": 2379
+        "value": 2437
       }
     ],
-    "minutes_since_records_began": 18763,
+    "minutes_since_records_began": 18820,
     "records_began": "2026-02"
   },
   "freddies_friends": {
@@ -316,7 +316,7 @@
       },
       {
         "label": "Aged 6",
-        "value": 7
+        "value": 8
       },
       {
         "label": "Aged 7",
@@ -371,7 +371,7 @@
         "value": null
       }
     ],
-    "children_recorded": 109,
+    "children_recorded": 110,
     "children_not_recorded": null,
     "siblings_recorded": 25
   },
@@ -403,7 +403,7 @@
     "routes": [
       {
         "label": "Self-referral",
-        "value": 104
+        "value": 105
       },
       {
         "label": "Professional referral",

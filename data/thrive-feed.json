@@ -25,20 +25,88 @@
     }
   ],
   "gifts": [
-    {"month": "2026-11", "gender": "boy", "age": 13, "region": null},
-    {"month": "2026-11", "gender": "boy", "age": 7, "region": null},
-    {"month": "2026-11", "gender": "boy", "age": 5, "region": null},
-    {"month": "2026-11", "gender": "girl", "age": 9, "region": null},
-    {"month": "2026-11", "gender": "girl", "age": 6, "region": null},
-    {"month": "2026-11", "gender": "girl", "age": 11, "region": null},
-    {"month": "2026-12", "gender": "boy", "age": 11, "region": null},
-    {"month": "2026-12", "gender": "boy", "age": 8, "region": null},
-    {"month": "2026-12", "gender": "girl", "age": 14, "region": null},
-    {"month": "2026-12", "gender": "boy", "age": 8, "region": null},
-    {"month": "2026-12", "gender": "girl", "age": 5, "region": null},
-    {"month": "2026-12", "gender": "girl", "age": 10, "region": null}
+    {
+      "month": "2026-11",
+      "gender": "boy",
+      "age": 13,
+      "region": "East Midlands"
+    },
+    {
+      "month": "2026-11",
+      "gender": "boy",
+      "age": 7,
+      "region": "London"
+    },
+    {
+      "month": "2026-11",
+      "gender": "boy",
+      "age": 5,
+      "region": "London"
+    },
+    {
+      "month": "2026-11",
+      "gender": "girl",
+      "age": 9,
+      "region": "West Midlands"
+    },
+    {
+      "month": "2026-11",
+      "gender": "girl",
+      "age": 6,
+      "region": "North West"
+    },
+    {
+      "month": "2026-11",
+      "gender": "girl",
+      "age": 11,
+      "region": "East of England"
+    },
+    {
+      "month": "2026-12",
+      "gender": "boy",
+      "age": 11,
+      "region": "East of England"
+    },
+    {
+      "month": "2026-12",
+      "gender": "boy",
+      "age": 8,
+      "region": "South East"
+    },
+    {
+      "month": "2026-12",
+      "gender": "girl",
+      "age": 14,
+      "region": "Northern Ireland"
+    },
+    {
+      "month": "2026-12",
+      "gender": "boy",
+      "age": 8,
+      "region": "South East"
+    },
+    {
+      "month": "2026-12",
+      "gender": "girl",
+      "age": 5,
+      "region": "West Midlands"
+    },
+    {
+      "month": "2026-12",
+      "gender": "girl",
+      "age": 10,
+      "region": "East of England"
+    }
   ],
-  "regions_reached": [],
+  "regions_reached": [
+    "East Midlands",
+    "East of England",
+    "London",
+    "North West",
+    "Northern Ireland",
+    "South East",
+    "West Midlands"
+  ],
   "programme": {
     "siblings_in_freddies_friends": 138,
     "launched": "2025-03"

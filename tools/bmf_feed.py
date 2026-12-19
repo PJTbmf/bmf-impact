@@ -20,7 +20,7 @@ Rules
     workshops on a hospital day) are kept by hand in data/services.json and only used when marked approved.
   - Words from families and partners come from data/quotes.json, only when marked approved, and never with a name.
 """
-import argparse, csv, datetime as dt, io, json, re, sys
+import argparse, csv, datetime as dt, io, json, os, re, sys
 
 MONTHS_TABLE_COLS = ["Month", "Sessions", "Minutes", "Staff-only sessions left out", "Staff-only minutes left out", "Data as of"]
 FEED_COLS = ["Metric", "Period", "Value", "From", "To", "Data as of"]
@@ -662,6 +662,17 @@ def cmd_partner(a):
         series.pop(0)
     gifts = partner_gifts(rows, P)
     sent = g(P + ": gifts sent", "All time")
+    if not gifts:   # until Power BI sends gift lines: a hand-kept file beside the output, e.g. data/thrive-gifts.json
+        hand = os.path.join(os.path.dirname(os.path.abspath(a.out)), P.lower() + "-gifts.json")
+        if os.path.exists(hand):
+            for x in json.load(open(hand, encoding="utf-8")).get("gifts", [])[:sent]:
+                age = x.get("age")
+                if age is not None and not (isinstance(age, int) and 0 <= age <= 25):
+                    die("%s: unexpected age %r" % (hand, age))
+                region = x.get("region")
+                if region is not None and region not in UK_REGIONS:
+                    die("%s: unknown UK region %r" % (hand, region))
+                gifts.append({"month": x.get("month"), "gender": gender_word(x.get("gender")), "age": age, "region": region})
     if gifts and len(gifts) != sent:
         print("NOTE: %d gift lines but %d gifts sent; the extra boxes show no label" % (len(gifts), sent), file=sys.stderr)
     reached = sorted({x["region"] for x in gifts if x["region"]})

@@ -292,9 +292,8 @@ a { color: inherit; text-underline-offset: .18em; }
 .ff-bubble { background: #FFFDF7; color: var(--ink); border-radius: 16px; padding: .7rem .9rem; font-weight: 700; line-height: 1.35; position: relative; }
 .ff-bubble::before { content: ''; position: absolute; left: -.5rem; top: 45%; border: .5rem solid transparent; border-left: 0; border-right-color: #FFFDF7; }
 
-/* service logos (Make More FAB, Fox in my Spot) */
-.svc-head { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; margin-bottom: .6rem; }
-.svc-head h2 { margin: 0; }
-.svc-logo { height: auto; flex: none; }
-.svc-logo--mmf { width: 9.5rem; background: #FFFDF7; border-radius: 14px; padding: .45rem .6rem; }
-.svc-logo--fox { width: 13rem; border-radius: 6px; }
+/* service logos are the section headings */
+.svc-title { margin: 0 0 .8rem; line-height: 0; }
+.svc-logo { display: block; height: auto; max-width: 100%; }
+.svc-logo--mmf { width: 12rem; }
+.svc-logo--fox { width: 16rem; }

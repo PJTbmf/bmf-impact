@@ -547,8 +547,8 @@ a.ff-badge-link { display: inline-block; border-radius: 50%; }
 .room__grid--two > * { min-width: 0; }
 @media (max-width: 78rem) { .room__grid.room__grid--two { grid-template-columns: minmax(0, 1fr); } .room__grid--two .where__words { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--gap); align-items: end; } .room__grid--two .where__words > :not(.where__who):not(.where__art) { grid-column: 1; } .room__grid--two .where__who { grid-column: 2; grid-row: 1 / span 3; } }
 
-/* service logos (Make More FAB, Fox in my Spot): BeMoreFab's own artwork from MakeMoreFAB > Logos and FAB Fox > Fox in my Spot */
-.svc-head { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; }
-.svc-logo { height: auto; flex: none; }
-.svc-logo--mmf { width: clamp(7.5rem, 5rem + 6vw, 11rem); }
-.svc-logo--fox { width: clamp(10rem, 7rem + 7vw, 14.5rem); border-radius: 6px; box-shadow: 3px 3px 0 var(--ink); }
+/* service logos (Make More FAB, Fox in my Spot) are the section headings: BeMoreFab's own artwork from MakeMoreFAB > Logos and Poster and FAB Fox > Fox in my Spot (yellow box removed) */
+.svc-title { margin: 0 0 .9rem; line-height: 0; }
+.svc-logo { display: block; height: auto; max-width: 100%; }
+.svc-logo--mmf { width: clamp(10rem, 7rem + 7vw, 14rem); }
+.svc-logo--fox { width: clamp(13rem, 9rem + 9vw, 19rem); }

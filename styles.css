@@ -297,3 +297,8 @@ a { color: inherit; text-underline-offset: .18em; }
 .svc-logo { display: block; height: auto; max-width: 100%; }
 .svc-logo--mmf { width: 12rem; }
 .svc-logo--fox { width: 16rem; }
+
+/* headings in Canda Tawa (Dec 2026): year titles and box headers join the section titles */
+h3, .yr__title { font-family: var(--headline); font-style: normal; font-weight: 400; letter-spacing: .01em; }
+h3 { font-size: clamp(1.25rem, 1.1rem + .4vw, 1.45rem); line-height: 1.2; }
+.yr__title { font-size: clamp(1.4rem, 1.1rem + .9vw, 1.8rem); line-height: 1.15; }

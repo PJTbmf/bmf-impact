@@ -14,7 +14,8 @@
 .thrive-plaque { position: relative; isolation: isolate; display: inline-flex; align-items: center; padding: .7rem 1.2rem .75rem; transform: rotate(-.6deg); }
 .thrive-plaque::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--thrive-black); border: var(--line) solid var(--ink); border-radius: 22px 28px 20px 30px / 26px 20px 30px 22px; filter: url(#wobble); }
 .thrive-plaque img { height: clamp(2rem, 1.5rem + 1.6vw, 3rem); width: auto; }
-.together__words { font-style: italic; font-weight: 700; }
+.together__bmf { display: inline-flex; }
+.together__bmf img { height: clamp(4.8rem, 3.8rem + 3vw, 6.6rem); width: auto; }
 
 /* three stops, not four */
 .stops--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -54,8 +55,6 @@
 
 /* links out: logos, in-room link, the join buttons, footer */
 .sky__logo-link { display: block; border-radius: 12px; }
-a.together__words { text-decoration: none; }
-a.together__words:hover { text-decoration: underline; }
 a.thrive-plaque:hover::before { border-color: var(--orange); }
 .room__links { margin: 1.2rem 0; }
 .act__btn--alt { background: var(--gold); }

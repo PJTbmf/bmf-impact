@@ -109,3 +109,10 @@ button.gift:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; 
 /* the map is its own section: a path between it and the gift board, and a peach ground of its own */
 .meadow--where { background-color: var(--peach); background-image: var(--grain); }
 .meadow--where > .room__grid { padding-top: clamp(2.5rem, 1.6rem + 3.5vw, 4.5rem); }
+
+/* ---------- final pass (Dec 20) ---------- */
+.about__intro { max-width: 64ch; margin: .9rem 0 1.6rem; }
+/* three tiles side by side down to phone width */
+@media (max-width: 48rem) and (min-width: 40.01rem) { .stops--three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* the map poster spans the section on smaller screens; the map itself stays a sensible size */
+@media (max-width: 58rem) { #where .poster.ukmap { max-width: none; width: 100%; } }

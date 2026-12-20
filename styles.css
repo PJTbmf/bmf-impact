@@ -302,3 +302,15 @@ a { color: inherit; text-underline-offset: .18em; }
 h3, .yr__title { font-family: var(--headline); font-style: normal; font-weight: 400; letter-spacing: .01em; }
 h3 { font-size: clamp(1.25rem, 1.1rem + .4vw, 1.45rem); line-height: 1.2; }
 .yr__title { font-size: clamp(1.4rem, 1.1rem + .9vw, 1.8rem); line-height: 1.15; }
+
+/* ---------- final pass (Dec 20) ---------- */
+.about__intro { max-width: 64ch; margin: .9rem 0 1.6rem; }
+/* a hairline between one service and the next, so each reads as its own section */
+.service + .service > .wrap, .service + .where > .wrap, .where + .service > .wrap { border-top: 2px solid var(--grid-paper); padding-top: clamp(2rem, 1.4rem + 2.4vw, 3.5rem); }
+.service + .service, .service + .where, .where + .service { padding-top: clamp(1.5rem, 1rem + 2vw, 2.75rem); }
+/* the ages section: words and one wide chart (the brothers and sisters chart goes under it when there is one) */
+#ages .service__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 2.15fr); }
+#ages .plot + .plot { grid-column: 2; }
+@media (max-width: 62rem) { #ages .service__grid { grid-template-columns: minmax(0, 1fr); } #ages .plot + .plot { grid-column: auto; } }
+/* the map section: words above, map and list side by side below, until there is room for all three */
+@media (max-width: 72rem) { .where__grid { grid-template-columns: minmax(0, 1fr); } .where p { max-width: 64ch; } }

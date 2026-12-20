@@ -552,3 +552,14 @@ a.ff-badge-link { display: inline-block; border-radius: 50%; }
 .svc-logo { display: block; height: auto; max-width: 100%; }
 .svc-logo--mmf { width: clamp(10rem, 7rem + 7vw, 14rem); }
 .svc-logo--fox { width: clamp(13rem, 9rem + 9vw, 19rem); }
+
+/* ---------- headings in Canda Tawa (Dec 2026): section titles, box names, year titles and box headers ----------
+   Body text, figures, small labels and the orange fact-sheet pills stay as they are. */
+.plaque__name, .plaque--title, .plain--pad .plaque--title, .yr__title, h3 {
+  font-family: var(--headline); font-style: normal; font-weight: 400; letter-spacing: .01em;
+}
+.plaque--title { font-size: clamp(1.6rem, 1.25rem + 1.3vw, 2.25rem); line-height: 1.15; }
+.plaque__name { font-size: clamp(1.4rem, 1.1rem + .9vw, 1.8rem); line-height: 1.15; }
+.yr__title { font-size: clamp(1.4rem, 1.1rem + .9vw, 1.8rem); line-height: 1.15; }
+h3 { font-size: clamp(1.25rem, 1.1rem + .4vw, 1.45rem); line-height: 1.2; }
+.side__title { font-family: var(--body); }

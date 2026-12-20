@@ -1,0 +1,55 @@
+{
+  "_about": "Kept by hand from Buffer (Insights and the Buffer connector). Totals only, nothing about any child or family. Follower counts are for the accounts on each platform; reach is added up post by post, so one person can be counted more than once.",
+  "source": "Buffer",
+  "updated": "2026-12-20",
+  "period": { "start": "2026-11-21", "end": "2026-12-20", "label": "21 November to 20 December 2026", "short": "the past 30 days" },
+  "channels": [
+    { "platform": "instagram", "name": "Instagram", "handle": "@bemorefabccc", "url": "https://www.instagram.com/bemorefabccc/", "followers": 11118, "followers_start": 6679 },
+    { "platform": "facebook", "name": "Facebook", "handle": "@bemorefabccc", "url": "https://www.facebook.com/bemorefabccc", "followers": 4818, "followers_start": 4066 },
+    { "platform": "linkedin", "name": "LinkedIn", "handle": "bemorefabccc", "url": "https://www.linkedin.com/company/bemorefabccc/", "followers": 572, "followers_start": 546 }
+  ],
+  "also": [
+    { "platform": "tiktok", "name": "TikTok", "handle": "@bemorefab", "url": "https://www.tiktok.com/@bemorefab" }
+  ],
+  "milestone": "Instagram passed 10,000 followers this December.",
+  "totals": { "posts": 317, "reach": 808126, "reactions": 27121, "comments": 1082, "shares": 1731 },
+  "highlights": [
+    {
+      "label": "Most seen",
+      "title": "Our Christmas single",
+      "text": "We recorded 'Christmassy' with the Staying Relevant podcast. Every penny of profit helps us support more children, families and schools.",
+      "date": "2026-12-18",
+      "platforms": ["instagram", "facebook", "linkedin"],
+      "big": 260203, "big_unit": "reach",
+      "stats": [ { "value": 337276, "unit": "video views" }, { "value": 6751, "unit": "reactions" } ],
+      "link": { "url": "https://youtu.be/Q_CHC6WzwHM", "text": "Watch on YouTube" }
+    },
+    {
+      "label": "Most loved",
+      "title": "A festive look at our year",
+      "text": "A light-hearted sneak peek at what our team has been up to, led by our Head of Smiles.",
+      "date": "2026-12-08",
+      "platforms": ["instagram", "facebook", "linkedin"],
+      "big": 12448, "big_unit": "reactions",
+      "stats": [ { "value": 187465, "unit": "reach" }, { "value": 724, "unit": "shares" } ]
+    },
+    {
+      "label": "Most talked about",
+      "title": "Fab Fox: Christmas on the Ward",
+      "text": "Fab's story of spending Christmas in hospital, read page by page, for every child on a ward this Christmas.",
+      "date": "2026-12-15",
+      "platforms": ["instagram", "facebook", "linkedin"],
+      "big": 187, "big_unit": "comments",
+      "stats": [ { "value": 34067, "unit": "reach" }, { "value": 1391, "unit": "reactions" } ]
+    },
+    {
+      "label": "Community moment",
+      "title": "Our Santa Fun Run",
+      "text": "Hundreds of people in Santa suits ran, jogged and walked 5km around West Glebe Park in Corby.",
+      "date": "2026-12-05",
+      "platforms": ["instagram", "facebook"],
+      "big": 24324, "big_unit": "reach",
+      "stats": [ { "value": 1131, "unit": "reactions" }, { "value": 43, "unit": "comments" } ]
+    }
+  ]
+}

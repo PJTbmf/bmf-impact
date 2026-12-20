@@ -640,6 +640,162 @@
       .catch(function () { host.hidden = true; });
   }
 
+  // ---------- our community: followers and standout posts, kept by hand from Buffer in data/social.json ----------
+  var PLATFORMS = { instagram: 'Instagram', facebook: 'Facebook', linkedin: 'LinkedIn', tiktok: 'TikTok' };
+  function socialIcon(platform, cls) {
+    var img = el('img', cls || 'soc__icon');
+    img.src = BASE + 'assets/social/' + platform + '.svg';
+    img.alt = '';
+    img.width = 40; img.height = 40;
+    return img;
+  }
+  // big counts shown in full up to 99,999, then as "260k"
+  function socialNumber(v) { return v >= 100000 ? Math.round(v / 1000) + 'k' : nf.format(v); }
+  function pct(now, start) { return start > 0 ? Math.round((now - start) / start * 100) : null; }
+  function dayMonth(iso) {
+    var d = new Date(iso + 'T12:00:00Z');
+    return isNaN(d) ? '' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+  }
+  function growthText(now, start, since) {
+    if (!isNumber(start) || now <= start) return '';
+    var p = pct(now, start);
+    return 'Up ' + nf.format(now - start) + (p !== null ? ' (' + p + '%)' : '') + ' since ' + since;
+  }
+
+  function setUpSocial() {
+    var sec = document.querySelector('[data-social]');
+    var body = sec && sec.querySelector('[data-social-body]');
+    if (!body) return;
+    fetch(BASE + 'data/social.json?d=' + new Date().toISOString().slice(0, 10), { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error('social ' + r.status); return r.json(); })
+      .then(function (s) {
+        var chans = Array.isArray(s.channels) ? s.channels.filter(function (c) { return c && PLATFORMS[c.platform] && isNumber(c.followers); }) : [];
+        if (!chans.length) return;
+        var since = s.period && s.period.start ? dayMonth(s.period.start) : '';
+        body.textContent = '';
+
+        // followers: the total, then one card per platform linking to our page there
+        var top = el('div', 'soc__top');
+        var total = chans.reduce(function (m, c) { return m + c.followers; }, 0);
+        var totalStart = chans.every(function (c) { return isNumber(c.followers_start); }) ? chans.reduce(function (m, c) { return m + c.followers_start; }, 0) : null;
+        var tot = el('div', 'plaque soc__total');
+        tot.appendChild(el('p', 'soc__big', nf.format(total)));
+        tot.appendChild(el('p', 'soc__unit', 'people follow us on ' + chans.map(function (c) { return PLATFORMS[c.platform]; }).join(', ').replace(/, ([^,]*)$/, ' and $1')));
+        var tg = growthText(total, totalStart, since);
+        if (tg) tot.appendChild(el('p', 'soc__growth', tg));
+        top.appendChild(tot);
+        chans.forEach(function (c) {
+          var url = safeLink(c.url);
+          var card = el(url ? 'a' : 'div', 'plaque soc__chan soc__chan--' + c.platform);
+          if (url) {
+            card.href = url; card.target = '_blank'; card.rel = 'noopener';
+            card.setAttribute('aria-label', 'BeMoreFab on ' + PLATFORMS[c.platform] + ': ' + nf.format(c.followers) + ' followers. Opens our ' + PLATFORMS[c.platform] + ' page.');
+          }
+          var head = el('span', 'soc__head');
+          head.appendChild(socialIcon(c.platform));
+          var names = el('span', 'soc__names');
+          names.appendChild(el('span', 'soc__name', PLATFORMS[c.platform]));
+          if (c.handle) names.appendChild(el('span', 'soc__handle', c.handle));
+          head.appendChild(names);
+          card.appendChild(head);
+          card.appendChild(el('span', 'soc__n', nf.format(c.followers)));
+          card.appendChild(el('span', 'soc__label', 'followers'));
+          var g = growthText(c.followers, c.followers_start, since);
+          if (g) card.appendChild(el('span', 'soc__growth', g));
+          if (isNumber(c.followers_start) && c.followers > c.followers_start) {
+            // then and now, as two bars on one scale
+            var bars = el('span', 'soc__bars');
+            bars.setAttribute('aria-hidden', 'true');
+            var then = el('span', 'soc__bar soc__bar--then'); then.style.width = Math.round(c.followers_start / c.followers * 100) + '%';
+            var now = el('span', 'soc__bar soc__bar--now'); now.style.width = '100%';
+            bars.appendChild(then); bars.appendChild(now);
+            card.appendChild(bars);
+          }
+          if (url) card.appendChild(el('span', 'soc__go', 'Visit our page'));
+          top.appendChild(card);
+        });
+        body.appendChild(top);
+        if (typeof s.milestone === 'string' && s.milestone) body.appendChild(el('p', 'soc__milestone', s.milestone));
+
+        // the past 30 days, all platforms together
+        var t = s.totals || {};
+        var rows = [['reach', 'times our posts reached someone'], ['posts', 'posts shared'], ['reactions', 'likes and reactions'], ['shares', 'times people shared our posts']]
+          .filter(function (r) { return isNumber(t[r[0]]); });
+        if (rows.length) {
+          var block = el('div', 'soc__block');
+          block.appendChild(el('h3', 'side__title', 'In ' + ((s.period && s.period.short) || 'the past 30 days')));
+          var dl = el('dl', 'notes soc__totals');
+          rows.forEach(function (r) {
+            var d = el('div', 'plaque note');
+            d.appendChild(el('dt', '', socialNumber(t[r[0]])));
+            d.appendChild(el('dd', '', r[1]));
+            dl.appendChild(d);
+          });
+          block.appendChild(dl);
+          body.appendChild(block);
+        }
+
+        // standout posts
+        var posts = Array.isArray(s.highlights) ? s.highlights.filter(function (h) { return h && h.title && isNumber(h.big); }) : [];
+        if (posts.length) {
+          var pb = el('div', 'soc__block');
+          pb.appendChild(el('h3', 'side__title', 'Standout posts'));
+          var grid = el('div', 'soc__posts');
+          posts.forEach(function (h) {
+            var card = el('article', 'poster soc__post');
+            if (h.label) card.appendChild(el('p', 'soc__tag', h.label));
+            card.appendChild(el('h4', 'soc__title', h.title));
+            var meta = el('p', 'soc__meta');
+            if (h.date) meta.appendChild(el('span', 'soc__date', dayMonth(h.date)));
+            var on = (Array.isArray(h.platforms) ? h.platforms : []).filter(function (p) { return PLATFORMS[p]; });
+            if (on.length) {
+              var icons = el('span', 'soc__on');
+              icons.appendChild(el('span', 'vh', 'Posted on ' + on.map(function (p) { return PLATFORMS[p]; }).join(', ')));
+              on.forEach(function (p) { icons.appendChild(socialIcon(p, 'soc__mini')); });
+              meta.appendChild(icons);
+            }
+            card.appendChild(meta);
+            var big = el('p', 'soc__stat');
+            big.appendChild(el('strong', '', socialNumber(h.big)));
+            big.appendChild(el('span', '', ' ' + (h.big_unit || '')));
+            card.appendChild(big);
+            var extra = (Array.isArray(h.stats) ? h.stats : []).filter(function (x) { return x && isNumber(x.value); });
+            if (extra.length) card.appendChild(el('p', 'soc__more', extra.map(function (x) { return socialNumber(x.value) + ' ' + x.unit; }).join(' · ')));
+            if (h.text) card.appendChild(el('p', 'soc__text', h.text));
+            var link = h.link && safeLink(h.link.url);
+            if (link) {
+              var a = el('a', 'soc__link', h.link.text || 'See the post');
+              a.href = link; a.target = '_blank'; a.rel = 'noopener';
+              card.appendChild(a);
+            }
+            grid.appendChild(card);
+          });
+          pb.appendChild(grid);
+          body.appendChild(pb);
+        }
+
+        // follow us: every page we have, TikTok included
+        var follow = el('div', 'soc__follow');
+        follow.appendChild(el('p', 'soc__follow-words', 'Follow us'));
+        chans.concat(Array.isArray(s.also) ? s.also : []).forEach(function (c) {
+          var url = c && PLATFORMS[c.platform] && safeLink(c.url);
+          if (!url) return;
+          var a = el('a', 'soc__btn');
+          a.href = url; a.target = '_blank'; a.rel = 'noopener';
+          a.appendChild(socialIcon(c.platform, 'soc__mini'));
+          a.appendChild(el('span', '', PLATFORMS[c.platform]));
+          follow.appendChild(a);
+        });
+        body.appendChild(follow);
+
+        var period = s.period && s.period.label ? ' They cover ' + s.period.label + '.' : '';
+        body.appendChild(el('p', 'poster__note soc__note', 'Figures from Buffer, the tool we use to share our posts.' + period + ' Reach is added up post by post, so one person can be counted more than once.'));
+        sec.hidden = false;
+        postHeight();
+      })
+      .catch(function () { /* the section simply stays hidden */ });
+  }
+
   function start(feed) {
     var mins = pick(feed, 'headline.pvs_minutes_school_year');
     var share = pick(feed, 'pvs.wellbeing_min_share');
@@ -699,6 +855,8 @@
     window.addEventListener('resize', postHeight);
     window.addEventListener('load', postHeight);
   }
+
+  setUpSocial();
 
   // The date in the address means each day's visitors fetch that day's file, not an old copy.
   fetch(FEED_URL + '?d=' + new Date().toISOString().slice(0, 10), { cache: 'no-cache' })

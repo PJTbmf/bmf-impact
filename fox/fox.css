@@ -572,3 +572,42 @@ h3 { font-size: clamp(1.25rem, 1.1rem + .4vw, 1.45rem); line-height: 1.2; }
 /* a meadow section that ends on a path needs no extra space under its grid */
 .meadow > .path:last-child { margin-top: 0; }
 .plain--pad > .path:last-child { margin-top: clamp(2.5rem, 1.6rem + 4vw, 4.5rem); margin-bottom: calc(-1 * clamp(2.5rem, 1.6rem + 4vw, 4.5rem)); }
+
+/* ---------- one spacing rhythm for every section (Dec 20, second pass) ---------- */
+:root { --sec-y: clamp(2.75rem, 1.8rem + 3.5vw, 4.5rem); --sec-gap: clamp(1.5rem, 1rem + 1.6vw, 2.25rem); }
+.path--top { margin-bottom: var(--sec-y); }
+.room { padding-top: var(--sec-y); }
+.meadow > .room__grid, #freddies-friends .room__grid { padding-bottom: var(--sec-y); }
+.room__grid.room__grid--two { padding-top: var(--sec-y); }
+.plain { padding-top: var(--sec-y); }
+.plain--pad, .plain--about { padding-bottom: var(--sec-y); }
+.plain--pad > .path:last-child { margin-top: var(--sec-y); margin-bottom: calc(-1 * var(--sec-y)); }
+/* a heading plaque is only as wide as its words, wherever it sits */
+.plaque--title { width: fit-content; max-width: 100%; }
+/* partners: cards and the note on the left, how children reach us on the right */
+#partners .wrap { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); column-gap: var(--gap); align-items: start; }
+#partners .wrap > * { grid-column: 1; min-width: 0; }
+#partners .wrap > .plaque--title, #partners .wrap > .room__story, #partners .wrap > .quotes { grid-column: 1 / -1; }
+#partners .wrap > .partners__routes { grid-column: 2; grid-row: 3 / span 2; margin-top: calc(1.4rem + 1.5em); max-width: none; }
+#partners .partners__grid { grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
+#partners .partner:not(.partner--count) { align-items: center; }
+@media (max-width: 62rem) { #partners .wrap { grid-template-columns: minmax(0, 1fr); } #partners .wrap > .partners__routes { grid-column: 1; grid-row: auto; margin-top: var(--gap); max-width: 46rem; } }
+/* where children live: heading and words across the top with Bramble beside them, then the map and its list */
+#where .room__grid.room__grid--two { grid-template-columns: minmax(0, 1fr); align-items: start; }
+#where .where__words { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--gap); align-items: end; }
+#where .where__words > :not(.where__who) { grid-column: 1; }
+#where .where__who { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+/* a card that carries a description (Anthony Nolan) runs the full width of its group */
+#partners .partner:has(.partner__note) { grid-column: 1 / -1; align-items: flex-start; }
+/* phones: each character sits small above its section's heading, and the words and boxes use the full width */
+@media (max-width: 40rem) {
+  .room__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "who" "head" "side" "main"; row-gap: 1.1rem; }
+  .room__grid--nochart { grid-template-areas: "who" "head" "side"; }
+  #freddies-friends .room__grid { grid-template-areas: "head" "side" "main"; }
+  .room__who, .room__who--place { width: 5rem; justify-self: start; }
+  .room__who--pair { width: 7.5rem; justify-self: start; }
+  .with-who, #make-more-fab .with-who { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .with-who__who { width: 5rem; }
+  .with-who__pair { width: 7.5rem; }
+  .with-who--top .with-who__who { margin-top: 0; }
+}

@@ -314,3 +314,7 @@ h3 { font-size: clamp(1.25rem, 1.1rem + .4vw, 1.45rem); line-height: 1.2; }
 @media (max-width: 62rem) { #ages .service__grid { grid-template-columns: minmax(0, 1fr); } #ages .plot + .plot { grid-column: auto; } }
 /* the map section: words above, map and list side by side below, until there is room for all three */
 @media (max-width: 72rem) { .where__grid { grid-template-columns: minmax(0, 1fr); } .where p { max-width: 64ch; } }
+/* second pass (Dec 20): the same space above and below each dividing line, and the ages words lined up with every other section */
+.service + .service, .service + .where, .where + .service { padding-top: clamp(2rem, 1.4rem + 2.4vw, 3.5rem); }
+.where { padding-bottom: clamp(2rem, 1.4rem + 2.4vw, 3.5rem); }
+#ages .story { padding-left: 0; padding-right: 0; }

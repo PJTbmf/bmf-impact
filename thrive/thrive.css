@@ -54,7 +54,7 @@
 @media print { .board, .thrive-plaque::before { filter: none; } }
 
 /* links out: logos, in-room link, the join buttons, footer */
-.sky__logo-link { display: block; border-radius: 12px; }
+.sky__row--solo { grid-template-columns: minmax(0, 1fr); }
 a.thrive-plaque:hover::before { border-color: var(--orange); }
 .room__links { margin: 1.2rem 0; }
 .act__btn--alt { background: var(--gold); }

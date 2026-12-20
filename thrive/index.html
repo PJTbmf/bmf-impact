@@ -10,8 +10,8 @@
 <link rel="icon" href="data:,">
 <link rel="preload" href="../fonts/aleo-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/canda.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../fox/fox.css?v=8">
-<link rel="stylesheet" href="thrive.css?v=6">
+<link rel="stylesheet" href="../fox/fox.css?v=13">
+<link rel="stylesheet" href="thrive.css?v=7">
 </head>
 <body>
 <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
@@ -94,12 +94,20 @@
 
   <section class="meadow grain" id="freddies-friends">
     <div class="ff-rainbow" role="presentation"></div>
-    <div class="wrap room__grid">
-      <div class="room__head">
-        <h2 class="plaque plaque--title">One box for every gift</h2>
-        <p class="room__story">Cancer changes life for brothers and sisters too. Freddie's Friends is for them: a gift chosen for each child. Every box below is one gift from Thrive's pledge. When a gift is sent, its box turns orange and gets a ribbon. Hover over or tap a wrapped gift to see who it went to.</p>
+    <div class="wrap sec">
+      <div class="sec__head sec__head--stat">
+        <div class="sec__words">
+          <h2 class="plaque plaque--title">One box for every gift</h2>
+          <p class="room__story">Cancer changes life for brothers and sisters too. Freddie's Friends is for them: a gift chosen for each child. Every box below is one gift from Thrive's pledge. When a gift is sent, its box turns orange and gets a ribbon. Hover over or tap a wrapped gift to see who it went to.</p>
+        </div>
+        <div class="sec__stat">
+          <h3 class="side__title">Freddie's Friends so far</h3>
+          <dl class="notes">
+            <div class="plaque note"><dt data-figure="programme.siblings_in_freddies_friends">&nbsp;</dt><dd>brothers and sisters have joined Freddie's Friends since it began in <span data-launched>2025</span></dd></div>
+          </dl>
+        </div>
       </div>
-      <div class="room__main ff-main">
+      <div class="ff-main">
         <div class="ff-freddie">
           <p class="ff-bubble">We see you, we celebrate you and we think you're awesome!</p>
           <img src="../fox/art/freddie.svg" alt="Freddie, from Freddie's Friends" width="172" height="571">
@@ -117,31 +125,29 @@
             <ol id="gift-list-items"></ol>
           </details>
         </div>
-        <p class="room__links"><a class="arrow" href="https://bemorefab.co.uk/our-services/freddies-friends-sibling-awards/">Read about Freddie's Friends</a></p>
+      </div>
+      <div class="sec__foot">
         <div class="poster poster--a">
           <h3>Gifts sent each month</h3>
           <div id="by-month"></div>
         </div>
-      </div>
-      <div class="room__side">
-        <h3 class="side__title">Freddie's Friends so far</h3>
-        <dl class="notes">
-          <div class="plaque note"><dt data-figure="programme.siblings_in_freddies_friends">&nbsp;</dt><dd>brothers and sisters have joined Freddie's Friends since it began in <span data-launched>2025</span></dd></div>
-        </dl>
+        <p class="room__links"><a class="arrow" href="https://bemorefab.co.uk/our-services/freddies-friends-sibling-awards/">Read about Freddie's Friends</a></p>
       </div>
     </div>
     <div class="path" role="presentation"></div>
   </section>
 
   <section class="meadow meadow--where grain" id="where" hidden>
-    <div class="wrap room__grid room__grid--two">
+    <div class="wrap sec where">
       <div class="where__words">
-        <div class="where__art"><img class="where__den" src="../fox/art/den-fab.webp" alt="A fox den with a red door" width="241" height="273"></div>
         <h2 class="plaque plaque--title">Where the gifts have gone</h2>
         <p class="room__story">Thrive's gifts reach families across the UK. Each region a gift has reached is coloured in and marked with a wrapped gift. We never show a town or a street.</p>
+        <dl class="notes where__stat">
+          <div class="plaque note"><dt><span id="regions-n">&nbsp;</span> <small>of 12</small></dt><dd>UK nations and regions reached by Thrive's gifts so far</dd></div>
+        </dl>
         <ul class="reached" id="regions-list" aria-label="UK regions Thrive's gifts have reached"></ul>
       </div>
-      <div class="poster poster--a ukmap">
+      <div class="poster poster--a ukmap where__map">
         <h3 class="vh">Map of the UK regions Thrive's gifts have reached</h3>
         <div id="gift-map"></div>
         <p class="map-credit" id="map-credit" hidden></p>
@@ -226,6 +232,6 @@
   </div>
 </footer>
 
-<script src="thrive.js?v=2" defer></script>
+<script src="thrive.js?v=3" defer></script>
 </body>
 </html>

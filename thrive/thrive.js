@@ -112,6 +112,7 @@
     document.getElementById('where').hidden = false;
     var list = document.getElementById('regions-list');
     list.replaceChildren.apply(list, reached.map(function (r) { return el('li', 'reached__item', r); }));
+    document.getElementById('regions-n').textContent = String(reached.length);
     fetch('../assets/uk-regions.json')
       .then(function (r) { if (!r.ok) throw new Error('map ' + r.status); return r.json(); })
       .then(function (geo) {

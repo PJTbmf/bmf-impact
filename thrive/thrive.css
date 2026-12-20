@@ -1,9 +1,9 @@
 /* Thrive and Freddie's Friends: additions to the Fab Fox World styles (../fox/fox.css).
-   Everything in Fab's world keeps the guide's colours. Thrive's own colours appear in three places only:
-   the plaque that holds their logo, the ribbon on each gift they have funded, and their thank-you band. */
+   Everything in Fab's world keeps the guide's colours. Thrive's own colours (black and white) appear in two places only:
+   the plaque that holds their logo and their thank-you band. The mint ribbon on the gifts is a festive touch, not Thrive's brand. */
 :root {
   --thrive-black: #131317;  /* Thrive's brand black, the ground their logo sits on */
-  --thrive-green: #1EE9B6;  /* Thrive's brand green */
+  --ribbon: #1EE9B6;        /* the ribbon on each gift sent: a festive mint, not a Thrive brand colour */
   --thrive-white: #F5F6FF;
 }
 [hidden] { display: none !important; }
@@ -28,8 +28,8 @@
 .board { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: clamp(.25rem, .15rem + .4vw, .5rem); filter: url(#wobble); }
 .gift { position: relative; aspect-ratio: 1; background: var(--cream); border: 2.5px solid var(--ink); border-radius: 4px 6px 4px 7px / 6px 4px 7px 4px; overflow: hidden; }
 .gift--sent { background: var(--orange); }
-/* the ribbon: Thrive green, tied round every gift they have funded */
-.gift--sent::before, .gift--sent::after { content: ''; position: absolute; background: var(--thrive-green); }
+/* the ribbon tied round every gift that has been sent */
+.gift--sent::before, .gift--sent::after { content: ''; position: absolute; background: var(--ribbon); }
 .gift--sent::before { left: 38%; width: 24%; top: 0; bottom: 0; border-left: 2px solid var(--ink); border-right: 2px solid var(--ink); }
 .gift--sent::after { top: 38%; height: 24%; left: 0; right: 0; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
 .board-key { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; margin-top: 1rem; font-size: var(--t-small); }
@@ -41,10 +41,10 @@
 .thanks { background: var(--thrive-black); color: var(--thrive-white); border-top: var(--line) solid var(--ink); border-bottom: var(--line) solid var(--ink); padding: clamp(2.25rem, 1.5rem + 3.5vw, 4rem) 0; }
 .thanks__row { display: grid; grid-template-columns: minmax(10rem, 17rem) minmax(0, 1fr); gap: var(--gap); align-items: center; }
 .thanks__logo { width: 100%; }
-.thanks h2 { font-family: var(--headline); font-weight: 400; font-size: clamp(1.9rem, 1.4rem + 2vw, 2.8rem); line-height: 1.1; color: var(--thrive-green); }
+.thanks h2 { font-family: var(--headline); font-weight: 400; font-size: clamp(1.9rem, 1.4rem + 2vw, 2.8rem); line-height: 1.1; color: var(--thrive-white); }
 .thanks p { max-width: 56ch; margin-top: .8rem; }
-.thanks a { color: var(--thrive-green); font-weight: 700; }
-.thanks :focus-visible { outline-color: var(--thrive-green); }
+.thanks a { color: var(--thrive-white); font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.thanks :focus-visible { outline-color: var(--thrive-white); }
 
 @media (max-width: 62rem) { .stops--three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 48rem) { .stops--three { grid-template-columns: minmax(0, 1fr); } .thanks__row { grid-template-columns: minmax(0, 1fr); } .thanks__logo { max-width: 12rem; } }
@@ -56,7 +56,7 @@
 .sky__logo-link { display: block; border-radius: 12px; }
 a.together__words { text-decoration: none; }
 a.together__words:hover { text-decoration: underline; }
-a.thrive-plaque:hover::before { border-color: var(--thrive-green); }
+a.thrive-plaque:hover::before { border-color: var(--orange); }
 .room__links { margin: 1.2rem 0; }
 .act__btn--alt { background: var(--gold); }
 .act__note a { font-weight: 700; }
@@ -80,7 +80,7 @@ button.gift { padding: 0; margin: 0; font: inherit; color: inherit; cursor: poin
 button.gift:hover, button.gift.is-active { background: var(--amber); }
 button.gift:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .poster--b { position: relative; }
-.gift-tip { position: absolute; z-index: 5; min-width: 11rem; max-width: 16rem; display: flex; flex-direction: column; gap: .1rem; padding: .65rem .9rem .7rem; background: var(--white); border: var(--line) solid var(--ink); border-radius: 14px 18px 12px 20px / 16px 12px 20px 14px; font-size: var(--t-small); line-height: 1.35; pointer-events: none; box-shadow: 4px 4px 0 var(--thrive-green); }
+.gift-tip { position: absolute; z-index: 5; min-width: 11rem; max-width: 16rem; display: flex; flex-direction: column; gap: .1rem; padding: .65rem .9rem .7rem; background: var(--white); border: var(--line) solid var(--ink); border-radius: 14px 18px 12px 20px / 16px 12px 20px 14px; font-size: var(--t-small); line-height: 1.35; pointer-events: none; box-shadow: 4px 4px 0 var(--ribbon); }
 .gift-tip__n { font-family: var(--headline); font-weight: 400; font-size: 1.15rem; }
 .gift-tip__who { font-weight: 700; }
 .gift-tip__when { font-style: italic; }
@@ -91,18 +91,22 @@ button.gift:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; 
 .gift-list ol { margin: .5rem 0 0; padding-left: 1.6rem; columns: 2 18rem; column-gap: 2rem; }
 .gift-list li { break-inside: avoid; margin-bottom: .2rem; }
 
-/* ---------- where the gifts have gone: regions coloured in, a Thrive ribbon on each ---------- */
+/* ---------- where the gifts have gone: regions coloured in, a wrapped gift on each ---------- */
 .giftmap { display: block; width: 100%; max-width: 24rem; margin: 0 auto; height: auto; filter: url(#wobble); }
 .giftmap__region { fill: var(--cream); stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; }
 .giftmap__region.is-on { fill: var(--orange); }
 .giftmap__box { fill: var(--amber); stroke: var(--ink); stroke-width: 2; }
-.giftmap__ribbon { fill: var(--thrive-green); stroke: var(--ink); stroke-width: 1.2; }
+.giftmap__ribbon { fill: var(--ribbon); stroke: var(--ink); stroke-width: 1.2; }
 .map-credit { font-size: .8rem; margin-top: .6rem; }
 .reached { list-style: none; padding: 0; margin: 1.2rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem .6rem; }
 .reached__item { background: var(--cream); border: 2.5px solid var(--ink); border-radius: 999px; padding: .2rem .9rem .25rem; font-weight: 700; font-size: var(--t-small); }
-.reached__item::before { content: ''; display: inline-block; width: .75rem; height: .75rem; margin-right: .45rem; background: var(--thrive-green); border: 2px solid var(--ink); border-radius: 2px; vertical-align: -.05rem; }
+.reached__item::before { content: ''; display: inline-block; width: .75rem; height: .75rem; margin-right: .45rem; background: var(--ribbon); border: 2px solid var(--ink); border-radius: 2px; vertical-align: -.05rem; }
 .sky .ff-head h1 { margin: 0; }
 @media (forced-colors: active) { .giftmap { filter: none; } .giftmap__region.is-on { fill: Highlight; } }
 /* the map section: words on the left, the map on the right (not the three-part room layout) */
 #where .room__grid--two { grid-template-areas: none; grid-template-rows: auto; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
 @media (max-width: 48rem) { #where .room__grid--two { grid-template-columns: minmax(0, 1fr); } }
+
+/* the map is its own section: a path between it and the gift board, and a peach ground of its own */
+.meadow--where { background-color: var(--peach); background-image: var(--grain); }
+.meadow--where > .room__grid { padding-top: clamp(2.5rem, 1.6rem + 3.5vw, 4.5rem); }

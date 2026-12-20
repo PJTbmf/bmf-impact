@@ -125,7 +125,7 @@
           var t = svg('title'); t.textContent = rg.name + (isOn ? ': Thrive gifts have reached here' : ''); path.appendChild(t);
           land.appendChild(path);
           if (!isOn) return;
-          // a little wrapped gift with Thrive's green ribbon
+          // a little wrapped gift with a ribbon
           var g = svg('g', { transform: 'translate(' + rg.x + ',' + rg.y + ')' });
           g.appendChild(svg('rect', { x: -9, y: -9, width: 18, height: 18, rx: 2.5, 'class': 'giftmap__box' }));
           g.appendChild(svg('rect', { x: -2.4, y: -9, width: 4.8, height: 18, 'class': 'giftmap__ribbon' }));

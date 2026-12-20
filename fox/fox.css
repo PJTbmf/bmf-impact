@@ -563,3 +563,12 @@ a.ff-badge-link { display: inline-block; border-radius: 50%; }
 .yr__title { font-size: clamp(1.4rem, 1.1rem + .9vw, 1.8rem); line-height: 1.15; }
 h3 { font-size: clamp(1.25rem, 1.1rem + .4vw, 1.45rem); line-height: 1.2; }
 .side__title { font-family: var(--body); }
+
+/* ---------- final pass (Dec 20) ---------- */
+/* the opening line of About these numbers: outputs and outcomes */
+.about__intro { max-width: 64ch; margin: .9rem 0 1.6rem; }
+/* Make More FAB's pill sits above its figures, like the other services */
+#make-more-fab .side__title { margin-top: 1.2rem; }
+/* a meadow section that ends on a path needs no extra space under its grid */
+.meadow > .path:last-child { margin-top: 0; }
+.plain--pad > .path:last-child { margin-top: clamp(2.5rem, 1.6rem + 4vw, 4.5rem); margin-bottom: calc(-1 * clamp(2.5rem, 1.6rem + 4vw, 4.5rem)); }

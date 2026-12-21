@@ -10,8 +10,9 @@
     "name": "Teenage Cancer Trust",
     "kind": "refers",
     "url": "https://www.teenagecancertrust.org/",
-    "approved": true,
-    "logo": "assets/partner-teenage-cancer-trust.png"
+    "approved": false,
+    "logo": "assets/partner-teenage-cancer-trust.png",
+    "hidden_note": "Hidden from the dashboards on 21 Dec 2026 at Patrick's request (no count to show yet). Set \"approved\" to true to show it again."
   },
   {
     "name": "Anthony Nolan",

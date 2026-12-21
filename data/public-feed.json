@@ -385,13 +385,6 @@
         "url": "https://www.younglivesvscancer.org.uk/"
       },
       {
-        "name": "Teenage Cancer Trust",
-        "kind": "refers",
-        "value": null,
-        "logo": "assets/partner-teenage-cancer-trust.png",
-        "url": "https://www.teenagecancertrust.org/"
-      },
-      {
         "name": "Anthony Nolan",
         "kind": "with",
         "value": null,

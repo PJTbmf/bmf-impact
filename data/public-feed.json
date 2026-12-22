@@ -1,23 +1,23 @@
 {
   "schema": 3,
   "draft": true,
-  "draft_note": "These are real figures: Beacon on December 18, 2026 and Primary Virtual School to December 18, 2026. They are not signed off yet.",
-  "as_of": "2026-12-18",
-  "pvs_as_of": "2026-12-18",
+  "draft_note": "These are real figures: Beacon on December 21, 2026 and Primary Virtual School to December 21, 2026. They are not signed off yet.",
+  "as_of": "2026-12-21",
+  "pvs_as_of": "2026-12-21",
   "school_year_label": "2026/27",
   "school_year_start": "September 2026",
   "headline": {
-    "children_supported_now": 222,
-    "education_children_now": 81,
+    "children_supported_now": 224,
+    "education_children_now": 82,
     "pvs_minutes_school_year": 9505,
-    "ff_siblings_now": 138,
-    "children_supported_ever": 252
+    "ff_siblings_now": 139,
+    "children_supported_ever": 254
   },
   "all_time": {
-    "children_supported": 252,
-    "children_registered": 378,
-    "education_children": 108,
-    "gifts_sent": 166,
+    "children_supported": 254,
+    "children_registered": 381,
+    "education_children": 109,
+    "gifts_sent": 168,
     "pvs_minutes": 18820,
     "pvs_lessons": 369,
     "mmf_boxes": 61
@@ -25,10 +25,10 @@
   "years": [
     {
       "year": 2026,
-      "children_supported": 246,
-      "children_registered": 229,
-      "education_children": 105,
-      "gifts_sent": 115,
+      "children_supported": 248,
+      "children_registered": 232,
+      "education_children": 106,
+      "gifts_sent": 117,
       "pvs_minutes": 18820,
       "pvs_lessons": 369,
       "mmf_boxes": 61
@@ -81,12 +81,12 @@
     },
     {
       "label": "Dec 2026",
-      "value": 26
+      "value": 29
     }
   ],
   "education": {
-    "children_past_12_months": 105,
-    "journeys_started_past_12_months": 101,
+    "children_past_12_months": 106,
+    "journeys_started_past_12_months": 102,
     "children_by_month": [
       {
         "label": "Jan 2026",
@@ -134,7 +134,7 @@
       },
       {
         "label": "Dec 2026",
-        "value": 83
+        "value": 84
       }
     ]
   },
@@ -320,7 +320,7 @@
       },
       {
         "label": "Aged 7",
-        "value": 10
+        "value": 11
       },
       {
         "label": "Aged 8",
@@ -371,16 +371,16 @@
         "value": null
       }
     ],
-    "children_recorded": 110,
+    "children_recorded": 111,
     "children_not_recorded": null,
-    "siblings_recorded": 25
+    "siblings_recorded": 26
   },
   "referrals": {
     "partners": [
       {
         "name": "Young Lives vs Cancer",
         "kind": "refers",
-        "value": 16,
+        "value": 23,
         "logo": "assets/partner-young-lives-vs-cancer.png",
         "url": "https://www.younglivesvscancer.org.uk/"
       },
@@ -396,11 +396,11 @@
     "routes": [
       {
         "label": "Self-referral",
-        "value": 105
+        "value": 109
       },
       {
         "label": "Professional referral",
-        "value": 36
+        "value": 35
       }
     ],
     "partner_counts": true
@@ -414,7 +414,7 @@
   },
   "fox_in_the_spot": {
     "children": 10,
-    "foxes_sent": 11
+    "foxes_sent": 21
   },
   "quotes": {
     "make_more_fab": [

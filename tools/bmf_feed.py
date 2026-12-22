@@ -405,6 +405,11 @@ def make_more_fab_block(vals, extra):
 def fox_in_the_spot_block(vals, extra):
     kids = vals.get((FOX + "children supported", "All time"))
     foxes = vals.get((FOX + "foxes sent", "All time"))
+    # Only the soft-toy foxes count. The feed's own total also counts items named "Book: Fab Fox ...", which are books
+    # (Patrick, 22 Dec 2026), so when the item lines are there, add up the items whose name starts "Fab Fox".
+    toys = [v for (m, p), v in vals.items() if p == "All time" and m.startswith("Items sent, by item: Fab Fox") and v]
+    if toys:
+        foxes = sum(toys)
     if not (kids and kids > 0) and not (foxes and foxes > 0):
         return None
     b = {}

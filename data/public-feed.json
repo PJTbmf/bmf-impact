@@ -1,9 +1,9 @@
 {
   "schema": 3,
   "draft": true,
-  "draft_note": "These are real figures: Beacon on December 24, 2026 and Primary Virtual School to December 24, 2026. They are not signed off yet.",
-  "as_of": "2026-12-24",
-  "pvs_as_of": "2026-12-24",
+  "draft_note": "These are real figures: Beacon on December 25, 2026 and Primary Virtual School to December 25, 2026. They are not signed off yet.",
+  "as_of": "2026-12-25",
+  "pvs_as_of": "2026-12-25",
   "school_year_label": "2026/27",
   "school_year_start": "September 2026",
   "headline": {

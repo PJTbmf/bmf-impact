@@ -1,9 +1,9 @@
 {
   "schema": 3,
   "draft": true,
-  "draft_note": "These are real figures: Beacon on December 31, 2026 and Primary Virtual School to December 31, 2026. They are not signed off yet.",
-  "as_of": "2026-12-31",
-  "pvs_as_of": "2026-12-31",
+  "draft_note": "These are real figures: Beacon on January 1, 2027 and Primary Virtual School to January 1, 2027. They are not signed off yet.",
+  "as_of": "2027-01-01",
+  "pvs_as_of": "2027-01-01",
   "school_year_label": "2026/27",
   "school_year_start": "September 2026",
   "headline": {
@@ -32,13 +32,16 @@
       "pvs_minutes": 18820,
       "pvs_lessons": 369,
       "mmf_boxes": 61
+    },
+    {
+      "year": 2027,
+      "children_supported": 224,
+      "children_registered": 0,
+      "education_children": 77,
+      "gifts_sent": 0
     }
   ],
   "registrations_by_month": [
-    {
-      "label": "Jan 2026",
-      "value": 11
-    },
     {
       "label": "Feb 2026",
       "value": 11
@@ -82,16 +85,16 @@
     {
       "label": "Dec 2026",
       "value": 30
+    },
+    {
+      "label": "Jan 2027",
+      "value": 0
     }
   ],
   "education": {
-    "children_past_12_months": 107,
-    "journeys_started_past_12_months": 103,
+    "children_past_12_months": 105,
+    "journeys_started_past_12_months": 99,
     "children_by_month": [
-      {
-        "label": "Jan 2026",
-        "value": 15
-      },
       {
         "label": "Feb 2026",
         "value": 19
@@ -135,6 +138,10 @@
       {
         "label": "Dec 2026",
         "value": 85
+      },
+      {
+        "label": "Jan 2027",
+        "value": 77
       }
     ]
   },
@@ -159,18 +166,18 @@
       {
         "label": "Dec 2026",
         "value": 2437
+      },
+      {
+        "label": "Jan 2027",
+        "value": 0
       }
     ],
     "minutes_since_records_began": 18820,
     "records_began": "2026-02"
   },
   "freddies_friends": {
-    "gifts_past_12_months": 85,
+    "gifts_past_12_months": 82,
     "gifts_by_month": [
-      {
-        "label": "Jan 2026",
-        "value": null
-      },
       {
         "label": "Feb 2026",
         "value": 5
@@ -214,6 +221,10 @@
       {
         "label": "Dec 2026",
         "value": 7
+      },
+      {
+        "label": "Jan 2027",
+        "value": 0
       }
     ]
   },
